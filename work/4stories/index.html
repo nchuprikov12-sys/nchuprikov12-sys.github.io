@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>4Stories Case Study | Nikolai Chuprikov</title>
   <meta name="description" content="How I redesigned receipt review and payouts for 4Stories so bloggers can fix one file and see which purchases are ready for withdrawal.">
+  <link rel="canonical" href="https://nikolaichuprikov.com/work/4stories/">
+  <link rel="alternate" hreflang="en" href="https://nikolaichuprikov.com/work/4stories/">
+  <link rel="alternate" hreflang="ru" href="https://nikolaichuprikov.com/ru/work/4stories/">
+  <link rel="alternate" hreflang="x-default" href="https://nikolaichuprikov.com/work/4stories/">
+  <meta property="og:url" content="https://nikolaichuprikov.com/work/4stories/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:type" content="article">
   <meta property="og:title" content="4Stories Case Study | Nikolai Chuprikov">
   <meta property="og:description" content="How I redesigned receipt review and payouts for 4Stories so bloggers can fix one file and see which purchases are ready for withdrawal.">
@@ -12,6 +19,7 @@
   
   
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiAzMiIgZmlsbD0iIzE4MWIxYSI+PHBhdGggZD0iTTEgMzAgOCAyaDguMkwyMyAxNy41IDI3IDJoOGwtNy4yIDI4SDIwTDEzIDE0LjUgOSAzMHoiLz48cGF0aCBkPSJtMzEgMzAgNC40LTE3LjRINDJMMzcuNiAzMHoiLz48L3N2Zz4K" type="image/svg+xml">
+  
   
   
   
@@ -170,6 +178,14 @@ main:focus { outline: none; }
 .social { gap: 7px; }
 .social::before { display:block; content:''; height:19px; width:1px; background: #d7dbd8; margin-right: clamp(18px,2.6vw,43px); }
 .toggle { display: none; }
+.word { margin-right: auto; }
+.language { display: flex; align-items: center; margin-left: clamp(20px,2vw,36px); margin-right: -8px; font-size: .875rem; font-weight: 540; color: var(--text); }
+.language span { color: #9ca6a0; font-weight: 400; }
+.language a { min-width: 42px; justify-content: center; position: relative; }
+.language a::before { content: ''; position: absolute; z-index: -1; inset: 6px 2px; border-radius: 20px; }
+.language a[aria-current] { color: var(--green); font-weight: 650; }
+.language a[aria-current]::before { background-color: #e4f0e8; }
+.language a:not([aria-current]):hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute; content: ""; bottom: 0; left: 0; right: 0; height: 1px; background: var(--line); box-shadow: 50vw 0 var(--line), -50vw 0 var(--line); }
 .intro {
   display: grid;
@@ -445,7 +461,8 @@ footer { background: #17251e; color: #fff; }
   .word { font-size: 1.05rem; gap: 9px; }
   .word img { width: 33px; }
 }
-@media (max-width: 680px) {
+@media (max-width: 850px) {
+  .language { margin: 0 8px 0 0; }
   .mast { min-height: 75px; height: auto; flex-wrap: wrap; }
   .mast nav { font-size: .94rem; gap: 20px; }
   .mast.enhanced .toggle { order: 1; display: grid; place-items: center; width: 46px; height: 46px; margin-right: -10px; font-size: 1.32rem; }
@@ -453,6 +470,9 @@ footer { background: #17251e; color: #fff; }
   .mast.opened nav { position: absolute; inset: 100% calc(-1 * var(--edge)) auto; padding: 10px var(--edge) 22px; display: grid; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 18px 24px #1217130a; font-size: 1.28rem; }
   .mast.opened nav a { min-height: 55px; border-top: 1px solid var(--line); }
   .social::before { display: none; }
+  .mast:not(.enhanced) nav { order: 2; width: 100%; flex-wrap: wrap; }
+}
+@media (max-width: 680px) {
   .intro { grid-template-columns: minmax(0,1fr) clamp(90px,27vw,132px); column-gap: 16px; padding-top: 40px; }
   .who { align-self: center; font-size: clamp(1.05rem,4.5vw,1.36rem); font-weight: 555; }
   .who span { display: block; }
@@ -496,6 +516,26 @@ footer { background: #17251e; color: #fff; }
 }
 @media (prefers-reduced-motion:reduce) {
   :root { scroll-behavior: auto; }
+}
+
+@media (max-width: 419px) {
+  .language { margin-right: 2px; }
+  .language a { min-width: 38px; }
+  .word { gap: 6px; }
+  .word img { width: 29px; }
+}
+@media (max-width: 359px) {
+  .word img { display: none; }
+}
+.keep { white-space: nowrap; }
+html[lang="ru"] .product figcaption > span, html[lang="ru"] .results p { text-wrap: balance; }
+html[lang="ru"] .intro .actions { flex-wrap: wrap; }
+@media (max-width: 490px) {
+  html[lang="ru"] .intro .actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  html[lang="ru"] .reach .pill { width: min(100%, 252px); }
+}
+@media (min-width: 961px) {
+  html[lang="ru"] .steps h3 { max-width: 100%; }
 }
 
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
@@ -591,9 +631,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .view-bar span { margin-right: auto; }
 .view-bar button { min-height: 44px; min-width: 44px; display: grid; place-items: center; }
 .view-bar .exit { background: #eef2ef; border-radius: 50%; }
-.canvas { overflow: auto; overscroll-behavior: contain; width: min(90vw,1450px); max-height: calc(94dvh - 60px); }
+.canvas { overflow: auto; overscroll-behavior: contain; width: min(90vw,1450px); max-height: calc(94dvh - var(--bar, 57px) - 2px); }
 .canvas:focus-visible { outline-offset: -3px; }
-.canvas img { width: auto; max-height: calc(94dvh - 62px); margin: auto; }
+.canvas img { width: auto; max-height: calc(94dvh - var(--bar, 57px) - 3px); margin: auto; }
 .canvas.actual img { max-width: none; max-height: none; }
 @media (hover:hover) and (pointer:fine) {
   .choices button[aria-pressed="false"]:hover { background: #d9e2db; }
@@ -644,6 +684,22 @@ html:has(dialog[open]) { overflow: hidden; }
   .pager a:last-child { text-align: right; }
   .canvas { width: 95vw; }
 }
+
+.view-bar .scale { flex: none; }
+#view-title { text-wrap: balance; }
+html[lang="ru"] .choices button { text-wrap: balance; }
+@media (max-width: 580px) {
+  html[lang="ru"] .choices { display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; width: 100%; }
+  html[lang="ru"] .choices button { padding-inline: 4px; }
+  html[lang="ru"] .switcher:has(button:nth-child(3)) .choices { margin-inline: -8px; width: calc(100% + 16px); }
+  html[lang="ru"] .scale { max-width: 6em; }
+  html[lang="ru"] .pager a { flex: 1; }
+  html[lang="ru"] .pager a:last-child { justify-content: flex-end; }
+}
+@media (max-width: 430px) {
+  html[lang="ru"] .failure { padding-inline: 10px; }
+  html[lang="ru"] .outcomes>div { padding-inline: 6px; }
+}
 </style></head>
 <body><a href="#main" class="skip">Skip to content</a>
   <header class="mast wrap">
@@ -653,6 +709,9 @@ html:has(dialog[open]) { overflow: hidden; }
       <a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a>
       <a href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer" class="social">LinkedIn <svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
     </nav>
+    <div class="language" role="group" aria-label="Site language">
+      <a href="/work/4stories/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/ru/work/4stories/" lang="ru" hreflang="ru" aria-label="Русский">RU</a>
+    </div>
   </header>
 <main id="main" tabindex="-1"><article class="case wrap study" data-case="4stories">
     <nav aria-label="Breadcrumb" class="crumb"><a href="/#work">Work</a><span>/</span><span aria-current="page">4Stories</span></nav>
@@ -760,7 +819,7 @@ html:has(dialog[open]) { overflow: hidden; }
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
     </div>
   </footer>
-<dialog id="viewer" aria-labelledby="view-title"><div class="view-bar"><span id="view-title"></span><button type="button" class="scale" aria-pressed="false">100%</button><button type="button" class="exit" aria-label="Close image" autofocus><svg class="icon close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="canvas" tabindex="0" role="region" aria-label="Enlarged screen"></div></dialog>
+<dialog id="viewer" aria-labelledby="view-title"><div class="view-bar"><span id="view-title"></span><button type="button" class="scale" aria-pressed="false" data-fit="Fit" data-zoom="100%" data-zoom-label="Show at actual size" aria-label="Show at actual size">100%</button><button type="button" class="exit" aria-label="Close image" autofocus><svg class="icon close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="canvas" tabindex="0" role="region" aria-label="Enlarged screen"></div></dialog>
 <script>// Keep ordinary text selection, navigation and clipboard shortcuts available.
 // These controls discourage saving through the UI. They are not access control.
 function guardMedia(event) {
@@ -779,6 +838,22 @@ document.addEventListener('keydown', event => {
 });
 
 const header = document.querySelector('.mast');
+// Normal links also work without scripts. Keep the fragment when switching locale.
+const languages = header.querySelectorAll('.language a');
+function syncLanguageLinks() {
+  for (const link of languages) link.hash = location.hash;
+}
+syncLanguageLinks();
+window.addEventListener('hashchange',syncLanguageLinks);
+window.addEventListener('pageshow',syncLanguageLinks);
+for (const link of languages) {
+  link.addEventListener('click',event=>{
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    try { localStorage.setItem('portfolio.language',link.hreflang); } catch {}
+    if (link.hasAttribute('aria-current')) event.preventDefault();
+  });
+}
+
 const toggle = header.querySelector('.toggle');
 const narrow = window.matchMedia('(max-width: 680px)');
 function menu(open) {
@@ -788,7 +863,7 @@ function menu(open) {
 toggle.hidden = false;
 header.classList.add('enhanced');
 toggle.addEventListener('click', () => menu(!header.classList.contains('opened')));
-narrow.addEventListener('change',() => menu(false));
+window.matchMedia('(max-width: 850px)').addEventListener('change',() => menu(false));
 function orderScreens() {
   for (const pair of document.querySelectorAll('.twin')) {
     const mobile = pair.querySelector('.mobile');
@@ -894,10 +969,15 @@ if (viewer && viewer.showModal) {
   const canvas = viewer.querySelector('.canvas');
   const scale = viewer.querySelector('.scale');
   const close = viewer.querySelector('.exit');
+  const bar = viewer.querySelector('.view-bar');
+  new ResizeObserver(()=>{
+    if (viewer.open) viewer.style.setProperty('--bar',bar.offsetHeight+'px');
+  }).observe(bar);
   function fullSize(on) {
     canvas.classList.toggle('actual',on);
     scale.setAttribute('aria-pressed',String(on));
-    scale.textContent = on ? 'Fit' : '100%';
+    scale.textContent = on ? scale.dataset.fit : scale.dataset.zoom;
+    scale.setAttribute('aria-label',on ? scale.dataset.fit : scale.dataset.zoomLabel);
     canvas.scrollTo(0,0);
   }
   document.querySelectorAll('button.screen').forEach(button => {
