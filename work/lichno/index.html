@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Lichno Case Study | Nikolai Chuprikov</title>
-  <meta name="description" content="How I designed and built a therapy booking platform, from finding available psychologists to separating appointment, availability, and payment states.">
+  <meta name="description" content="How I designed and built Lichno, an online therapy platform that matches session length to availability and keeps booking and payment status clear.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Lichno Case Study | Nikolai Chuprikov">
-  <meta property="og:description" content="How I designed and built a therapy booking platform, from finding available psychologists to separating appointment, availability, and payment states.">
+  <meta property="og:description" content="How I designed and built Lichno, an online therapy platform that matches session length to availability and keeps booking and payment status clear.">
   
   
   
@@ -258,6 +258,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 }
 .chips li { padding: 6px 12px; border-radius: 24px; max-width: 100%; text-wrap: balance; }
 .context { display: block; margin: -3px; text-wrap: balance; }
+.story .context { margin-right: 0; }
 .context li { display: inline-block; margin: 3px; padding-inline: 9px; vertical-align: middle; background: var(--tag); }
 .context li:last-child { margin-right: 0; }
 .benefit { margin-top: 22px; }
@@ -266,7 +267,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   content: ""; flex: none; width: .62em; height: .31em; border: solid currentColor; border-width: 0 0 1.7px 1.7px;
   transform: translateY(-.09em) rotate(-45deg);
 }
-.story h3 { margin-top: 24px; text-wrap: pretty; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
+.story h3 { margin-top: 24px; text-wrap: balance; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
 .story p { margin-top: 16px; color: #464a48; }
 .read {
   width: fit-content; max-width: 100%; min-height: 52px; margin-top: 32px; padding: 12px 21px;
@@ -303,6 +304,16 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .cover-toggle {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px;
   display: flex; align-items: flex-end; justify-content: center; color: var(--accent);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Let the card background, gaps and pagination dots pass through. Keep the
+   first screen under the pointer during a crossfade to a smaller mockup. */
+.project .covers { pointer-events: none; }
+.project .covers:is(:not(.is-alt), :hover) .stage:first-child :is(.desktop, .phone),
+.project .covers.is-alt .stage:last-child :is(.desktop, .phone) {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .cover-mark { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
@@ -366,6 +377,14 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .compact .story p { margin-bottom: 20px; }
 .compact .benefit { margin-top: auto; }
 .compact .read { margin-top: 24px; }
+/* Keep each pair of stories aligned when one status needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 791px) {
+    .compact { display: grid; grid-template-columns: minmax(0,1fr); grid-row: span 2; grid-template-rows: subgrid; }
+    .compact .product { place-self: start center; }
+    .compact .story h3 { max-width: 14em; }
+  }
+}
 .compact .desktop { width: 90%; top: 1.4%; }
 .compact .phone { width: 24%; }
 .compact .vmv-vpn .desktop { top: 6%; }
@@ -403,7 +422,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 footer { background: #17251e; color: #fff; }
 .reach { text-align: center; padding-block: var(--space); }
 .reach h2 { font-size: clamp(2.6rem, 5.8vw, 5.75rem); }
-.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; }
+.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; text-wrap: balance; }
 .reach .primary { color: var(--ink); background: #f5f7f3; }
 .reach .pill:not(.primary) { border-color: #6f7a70; }
 .credit { justify-content: space-between; gap: 15px; padding-block: 22px; border-top: 1px solid #ffffff38; font-size: .91rem; letter-spacing: -.02em; color: #d5dbd7; }
@@ -471,8 +490,8 @@ footer { background: #17251e; color: #fff; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pill .icon, .social .icon, .read .icon { transition: transform .16s ease-out; }
-  .project:hover .right { transform: translateX(3px); }
-  .project:hover .upRight, a:hover .upRight { transform: translate(2px,-2px); }
+  .read:hover .right { transform: translateX(3px); }
+  a:hover .upRight { transform: translate(2px,-2px); }
   .pill:hover .down { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -481,12 +500,13 @@ footer { background: #17251e; color: #fff; }
 
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-.crumb span:first-of-type { color: #888d87; }
+.crumb span:first-of-type { color: #6f756f; }
 .lead { padding-block: clamp(32px,4.2vw,64px) clamp(40px,4.7vw,74px); text-align: center; }
 .eyebrow, .num { color: var(--green); font-size: 1.04rem; font-weight: 580; letter-spacing: -.02em; }
 .lead .context { margin-top: 13px; }
 .lead h1 { margin: 22px auto 24px; font-size: clamp(2.55rem,5.15vw,4.9rem); line-height: 1.07; letter-spacing: -.046em; max-width: 15.6em; }
-.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); }
+.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); text-wrap: balance; }
+.case time { white-space: nowrap; }
 .cover .showcase { aspect-ratio: 2.03; }
 .cover .stage { width: 62%; margin: auto; }
 .cover .desktop { width: 93%; left: -1%; top: 13%; }
@@ -507,7 +527,7 @@ footer { background: #17251e; color: #fff; }
 .case .cover figcaption[data-alt-caption] { margin-top: 8px; }
 .case figcaption { margin-top: 16px; color: var(--text); font-size: .97rem; letter-spacing: -.012em; text-align: center; line-height: 1.48; text-wrap: pretty; }
 .split { display: grid; grid-template-columns: 40fr 53fr; gap: 7%; }
-.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: pretty; }
+.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
 .case .split p { font-size: clamp(1.05rem,1.42vw,1.29rem); line-height: 1.55; }
 .summary, .validation, .decision { margin-block: var(--space); }
 .results { margin-top: clamp(40px,5vw,72px); }
@@ -620,7 +640,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .outcomes { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 45px; }
   .outcomes .icon { display: block; position: absolute; top: -32px; left: calc(50% - .58em); color: var(--text); }
   .pager { font-size: .88rem; gap: 12px; padding-block: 22px; }
-  .pager a { gap: 6px; }
+  .pager a { gap: 6px; text-wrap: balance; }
+  .pager a:last-child { text-align: right; }
   .canvas { width: 95vw; }
 }
 </style></head>
@@ -636,10 +657,10 @@ html:has(dialog[open]) { overflow: hidden; }
 <main id="main" tabindex="-1"><article class="case wrap" data-case="lichno">
     <nav aria-label="Breadcrumb" class="crumb"><a href="/#work">Work</a> <span>/</span> <span aria-current="page">Lichno</span></nav>
     <div class="lead">
-      <div class="eyebrow">Lichno · Therapy booking platform</div>
-      <ul class="chips context" aria-label="Project context"><li>Healthtech</li><li>Therapist matching</li><li>Booking &amp; payments</li><li>Role-based workflows</li></ul>
-      <h1>Designing a booking system for both sides of a therapy session</h1>
-      <p>Clients need to find a psychologist they can actually book. Psychologists need to know what is on their schedule and what still needs attention. I designed and built the web platform connecting both sides, including what happens when a booking changes or a payment fails.</p>
+      <div class="eyebrow">Lichno · Online therapy</div>
+      <ul class="chips context" aria-label="Project context"><li>Healthtech</li><li>Therapist matching</li><li>Scheduling</li><li>Payments</li></ul>
+      <h1>When is a therapy appointment confirmed?</h1>
+      <p>A psychologist has one hour free at <time datetime="17:00">5 p.m.</time> The client needs two. I designed and built Lichno so clients can find a time that fits and both sides can see where the booking stands.</p>
     </div>
     <figure class="cover"><div class="covers">
     <div class="showcase lichno" aria-hidden="true">
@@ -655,25 +676,25 @@ html:has(dialog[open]) { overflow: hidden; }
     <button class="cover-toggle" type="button" aria-label="Alternate Lichno cover" aria-pressed="false" hidden>
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
-  </div><figcaption data-alt-caption="The client checks the appointment and payment details, then sees the confirmed session.">Lichno from both sides: finding a session and managing the psychologist’s schedule.</figcaption></figure>
+  </div><figcaption data-alt-caption="The client checks the session and payment details, then sees the confirmed booking.">Clients compare appointment times while psychologists manage availability in their calendars.</figcaption></figure>
     <section class="summary">
     <div class="split">
       <h2>At a glance</h2>
-      <dl><dt>My role</dt><dd>Product Designer · Research, user flows, prototyping, UI, design system, responsive layouts, and Bubble implementation</dd><dt>Users</dt><dd>Clients, psychologists, and platform administrators</dd><dt>Scope</dt><dd>Specialist discovery, scheduling, booking, payment states, and session management</dd><dt>Status</dt><dd>Implemented; testing is ongoing</dd><dt>Starting point</dt><dd>Competitive review of therapy services, including Alter and Yasno</dd></dl>
+      <dl><dt>My role</dt><dd>I mapped both sides of the booking process, designed the interfaces and component library, and built Lichno in Bubble.</dd><dt>Users</dt><dd>Clients, psychologists, and platform administrators.</dd><dt>Scope</dt><dd>Therapist matching, scheduling, payments, and the tools psychologists use before and after a session.</dd><dt>Status</dt><dd>The platform is built and testing is underway.</dd><dt>Starting point</dt><dd>A review of how therapy platforms such as Alter and Yasno handle bookings.</dd></dl>
     </div>
     <div class="results split">
-      <div><h3>Design outcomes</h3><p>Built in Bubble · Testing</p></div>
-      <ul><li>I designed and built matching around the full session length. A therapist must be available for the entire requested interval, so changing a one-hour appointment to two hours can change who appears in the results.</li><li>I separated appointment, payment and slot states. A failed payment can release the slot without removing the cancelled appointment from history.</li></ul>
+      <div><h3>What changed in the booking flow</h3><p>Built in Bubble · In testing</p></div>
+      <ul><li>I made session length part of the search. A time that works for an hour can disappear when the client selects two hours.</li><li>I separated the calendar slot, the appointment, and the payment. A failed payment can free the time while the canceled appointment stays in the client’s history.</li></ul>
     </div>
   </section>
-    <section class="challenge split"><h2>The design challenge</h2><p>Booking a session can look like a simple calendar interaction. In practice, it involves three separate questions: Is the time available? What happened to the appointment? Has payment been confirmed? Treating them as one status makes it harder for clients and psychologists to understand what to do when something changes.</p></section>
+    <section class="challenge split"><h2>One appointment raises three questions</h2><p>Can I book this time? Is my appointment confirmed? Did the payment go through? A single label like “unavailable” can’t answer all three. I mapped what the client and psychologist each need to know when a time is selected, a payment fails, or a booking changes.</p></section>
     <section class="decision">
-    <div class="split"><h2><span class="num">01</span>Show availability for the full session</h2><p>Clients choose a psychologist and a time that fits the session they need. I designed discovery around the full selected time window. A psychologist who is available for one hour may not be available for two. Changing the duration can therefore change which specialists appear and in what order.</p></div>
+    <div class="split"><h2><span class="num">01</span>Check the full session length</h2><p>A <time datetime="17:00">5 p.m.</time> start only works for a two-hour session if the psychologist is free until <time datetime="19:00">7 p.m.</time> I made the search check the entire interval and placed available times beside each profile. Clients can compare schedules while deciding who feels like a good fit.</p></div>
     <figure><div class="gallery">
     <div class="switcher" hidden>
       
       <div class="choices" role="group" aria-label="Client booking screens">
-        <button type="button" aria-pressed="true">Matches</button><button type="button" aria-pressed="false" data-caption="One-hour and two-hour controls sit above the available, selected and booked time slots.">Session length</button>
+        <button type="button" aria-pressed="true">Matches</button><button type="button" aria-pressed="false" data-caption="The one-hour and two-hour options sit above the list of appointment times.">Session length</button>
       </div>
     </div>
     
@@ -694,26 +715,26 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
       </div>
     
-  </div><figcaption>Available times appear alongside each psychologist so clients can compare fit and schedule together.</figcaption></figure>
+  </div><figcaption>Two psychologists have open times. A third is listed with no availability.</figcaption></figure>
   </section><section class="decision">
-    <div class="split"><h2><span class="num">02</span>Free a slot without losing the booking history</h2><p>I kept slot availability, appointment status, and payment status separate. If a payment fails, the time can become available again while the appointment stays visible in history as canceled. The slot can be booked again without losing the record of what happened.</p></div>
+    <div class="split"><h2><span class="num">02</span>Reopen the time and keep the record</h2><p>A failed payment can leave the calendar free for someone else. The first client still needs to know whether to join, retry, or book again. I kept the canceled appointment in their history so reopening the slot wouldn’t erase the original booking.</p></div>
     <figure><div class="failure">
     <div class="cause"><span aria-hidden="true">×</span>Payment fails</div>
     <svg aria-hidden="true" class="branches" width="88" height="152" viewBox="0 0 88 152" stroke="currentColor" fill="none" stroke-width="1.6">
       <path d="M0 76h25q14 0 14-14V23q0-14 14-14h32m-8-7 8 7-8 7M25 76q14 0 14 14v39q0 14 14 14h32m-8-7 8 7-8 7"/>
     </svg>
     <div class="outcomes">
-      <div><svg class="icon down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>Slot becomes available again</div>
-      <div><svg class="icon down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>Canceled appointment stays in history</div>
+      <div><svg class="icon down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>The time becomes available again</div>
+      <div><svg class="icon down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>The canceled appointment stays in history</div>
     </div>
-  </div><figcaption>A failed payment changes the slot and the appointment in different ways.</figcaption></figure>
+  </div><figcaption>The same time can be open on the calendar and still appear in the first client’s history as a canceled appointment.</figcaption></figure>
   </section><section class="decision">
-    <div class="split"><h2><span class="num">03</span>Give psychologists a clear view of what’s next</h2><p>I organized the psychologist’s workspace around the work they do before and after each consultation. The dashboard surfaces the next session, the calendar gives them control of available slots, and the session view keeps relevant details and notes together. The information belongs where the psychologist uses it, rather than on one long dashboard.</p></div>
+    <div class="split"><h2><span class="num">03</span>Give the next session priority</h2><p>A psychologist about to start a session needs a quick way to open it. I put the next appointment on the prototype dashboard. I kept weekly availability in the calendar and grouped payment details, the video link, and follow-up actions on the session page.</p></div>
     <figure><div class="gallery">
     <div class="switcher" hidden>
       <span class="proto">Prototype</span>
       <div class="choices" role="group" aria-label="Psychologist workflow prototypes">
-        <button type="button" aria-pressed="true">Dashboard</button><button type="button" aria-pressed="false" data-caption="Prototype showing available, unavailable and held slots across a week.">Schedule</button><button type="button" aria-pressed="false" data-caption="Prototype showing separate session and payment states, where the join link will appear, and how to schedule a follow-up.">Session details</button>
+        <button type="button" aria-pressed="true">Dashboard</button><button type="button" aria-pressed="false" data-caption="The weekly calendar distinguishes open times, unavailable periods, and slots on hold.">Schedule</button><button type="button" aria-pressed="false" data-caption="The psychologist can check payment status, find the session link, and schedule a follow-up.">Session details</button>
       </div>
     </div>
     
@@ -736,14 +757,14 @@ html:has(dialog[open]) { overflow: hidden; }
         
       </div>
     <noscript>Prototype</noscript>
-  </div><figcaption>The dashboard points to the next session; the schedule and session page hold the details.</figcaption></figure>
+  </div><figcaption>The next session has a direct link to its details.</figcaption></figure>
   </section><section class="decision">
-    <div class="split"><h2><span class="num">04</span>Carry the same rules from design into the build</h2><p>I used shared components and responsive layouts to keep navigation, controls, and statuses consistent across the client and psychologist views. I also implemented the platform in Bubble, so the designs had to account for how availability, appointments, and payments are stored and updated.</p></div>
+    <div class="split"><h2><span class="num">04</span>Keep the same controls on desktop and mobile</h2><p>I designed a shared component library and used it to build the scheduling screens in Bubble. On a phone, the date and time fields have less room. I kept them together so the psychologist could check the full interval before adding a slot.</p></div>
     <figure><div class="gallery">
     <div class="switcher" hidden>
       
       <div class="choices" role="group" aria-label="Responsive interface">
-        <button type="button" aria-pressed="true">Add slot</button><button type="button" aria-pressed="false" data-caption="The implemented dashboard design uses cards to group today’s work, open slots and reviews.">Dashboard</button><button type="button" aria-pressed="false" data-caption="Schedule view with the date picker and Add slot action.">Schedule</button>
+        <button type="button" aria-pressed="true">Add slot</button><button type="button" aria-pressed="false" data-caption="Cards group today’s work, open slots, and reviews.">Dashboard</button><button type="button" aria-pressed="false" data-caption="The selected date and the option to add a slot are visible together.">Schedule</button>
       </div>
     </div>
     
@@ -772,9 +793,9 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
       </div>
     
-  </div><figcaption>Shared patterns keep status and action labels consistent across screens.</figcaption></figure>
+  </div><figcaption>Psychologists set the date, start time, and end time together on either device.</figcaption></figure>
   </section>
-    <section class="validation split"><h2>What I’d validate next</h2><p>The platform has been implemented and is in testing. The next step is to see whether people can get from a suitable time to a confirmed booking without confusion. I’d compare that path for one- and two-hour sessions and check how often clients retry successfully after a payment failure. These are questions for testing, not measured results.</p></section>
+    <section class="validation split"><h2>What I’d validate next</h2><p>I’d ask a client to switch from a one-hour session to two hours and explain why the available times changed. After a simulated payment failure, I’d ask whether they expect the call to go ahead and watch what they do next.</p></section>
     <nav class="pager" aria-label="Case studies">
       <a href="/#work"><svg class="icon left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Back to selected work</a>
       <a href="/work/4stories/">Next: 4Stories<svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
@@ -783,10 +804,11 @@ html:has(dialog[open]) { overflow: hidden; }
 <footer id="contact">
     <div class="wrap">
       <div class="reach">
-        <h2>Let’s talk about your product</h2>
-        <p>I’m open to fully remote Product Designer roles with international teams. If you’re working on a product with a workflow that has become hard to use, I’d like to hear about it.</p>
+        <h2>Hiring a product designer?</h2>
+        <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a class="pill " href="mailto:nchuprikov12@gmail.com" >Send an email<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
@@ -844,7 +866,6 @@ header.addEventListener('focusout', e => {
 });
 
 for (const covers of document.querySelectorAll('.covers')) {
-  const project = covers.closest('.project') || covers;
   const button = covers.querySelector('.cover-toggle');
   const caption = covers.parentElement.querySelector('figcaption[data-alt-caption]');
   const initialCaption = caption?.textContent;
@@ -857,25 +878,38 @@ for (const covers of document.querySelectorAll('.covers')) {
   const toggleCover = () => show(!covers.classList.contains('is-alt'));
 
   // Use the actual pointer on hybrid devices. A tap also fires pointerenter.
-  project.addEventListener('pointerenter', event => {
+  covers.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') show(true);
   });
-  project.addEventListener('pointerleave', event => {
+  covers.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') show(false);
   });
-  const mark = button.querySelector('.cover-mark');
-  mark.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = mark.getBoundingClientRect();
-    show(event.clientX >= rect.left + rect.width/2);
-  });
+  if (covers.closest('.project')) {
+    const showcase = covers.querySelector('.showcase');
+    const visibleScreen = target => {
+      const stage = covers.classList.contains('is-alt') ? showcase.lastElementChild : showcase.firstElementChild;
+      return stage.contains(target?.closest('.desktop, .phone'));
+    };
+    // Mobile browsers may retarget a tap in a narrow gap to the nearest image.
+    // Check the real contact point, then wait for a click so scrolling stays inert.
+    let startedOnScreen = false;
+    showcase.addEventListener('pointerdown', event => {
+      startedOnScreen = visibleScreen(document.elementFromPoint(event.clientX, event.clientY));
+    });
+    showcase.addEventListener('click', event => {
+      if (startedOnScreen && visibleScreen(event.target)) toggleCover();
+    });
+  } else {
+    const mark = button.querySelector('.cover-mark');
+    mark.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = mark.getBoundingClientRect();
+      show(event.clientX >= rect.left + rect.width/2);
+    });
+  }
   button.addEventListener('click', toggleCover);
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') show(false);
-  });
-  project.addEventListener('click', event => {
-    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') toggleCover();
   });
   button.hidden = false;
 }

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>iGMS Case Study | Nikolai Chuprikov</title>
-  <meta name="description" content="I explored how a host and their assistants could see which property a conversation belongs to and decide which guest needs a reply first. This was a hiring exercise.">
+  <meta name="description" content="I designed a shared inbox concept for vacation rental teams, with private handoff notes, clear follow-up responsibilities, and checks on guest replies.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="iGMS Case Study | Nikolai Chuprikov">
-  <meta property="og:description" content="I explored how a host and their assistants could see which property a conversation belongs to and decide which guest needs a reply first. This was a hiring exercise.">
+  <meta property="og:description" content="I designed a shared inbox concept for vacation rental teams, with private handoff notes, clear follow-up responsibilities, and checks on guest replies.">
   
   
   
@@ -258,6 +258,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 }
 .chips li { padding: 6px 12px; border-radius: 24px; max-width: 100%; text-wrap: balance; }
 .context { display: block; margin: -3px; text-wrap: balance; }
+.story .context { margin-right: 0; }
 .context li { display: inline-block; margin: 3px; padding-inline: 9px; vertical-align: middle; background: var(--tag); }
 .context li:last-child { margin-right: 0; }
 .benefit { margin-top: 22px; }
@@ -266,7 +267,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   content: ""; flex: none; width: .62em; height: .31em; border: solid currentColor; border-width: 0 0 1.7px 1.7px;
   transform: translateY(-.09em) rotate(-45deg);
 }
-.story h3 { margin-top: 24px; text-wrap: pretty; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
+.story h3 { margin-top: 24px; text-wrap: balance; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
 .story p { margin-top: 16px; color: #464a48; }
 .read {
   width: fit-content; max-width: 100%; min-height: 52px; margin-top: 32px; padding: 12px 21px;
@@ -303,6 +304,16 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .cover-toggle {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px;
   display: flex; align-items: flex-end; justify-content: center; color: var(--accent);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Let the card background, gaps and pagination dots pass through. Keep the
+   first screen under the pointer during a crossfade to a smaller mockup. */
+.project .covers { pointer-events: none; }
+.project .covers:is(:not(.is-alt), :hover) .stage:first-child :is(.desktop, .phone),
+.project .covers.is-alt .stage:last-child :is(.desktop, .phone) {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .cover-mark { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
@@ -366,6 +377,14 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .compact .story p { margin-bottom: 20px; }
 .compact .benefit { margin-top: auto; }
 .compact .read { margin-top: 24px; }
+/* Keep each pair of stories aligned when one status needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 791px) {
+    .compact { display: grid; grid-template-columns: minmax(0,1fr); grid-row: span 2; grid-template-rows: subgrid; }
+    .compact .product { place-self: start center; }
+    .compact .story h3 { max-width: 14em; }
+  }
+}
 .compact .desktop { width: 90%; top: 1.4%; }
 .compact .phone { width: 24%; }
 .compact .vmv-vpn .desktop { top: 6%; }
@@ -403,7 +422,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 footer { background: #17251e; color: #fff; }
 .reach { text-align: center; padding-block: var(--space); }
 .reach h2 { font-size: clamp(2.6rem, 5.8vw, 5.75rem); }
-.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; }
+.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; text-wrap: balance; }
 .reach .primary { color: var(--ink); background: #f5f7f3; }
 .reach .pill:not(.primary) { border-color: #6f7a70; }
 .credit { justify-content: space-between; gap: 15px; padding-block: 22px; border-top: 1px solid #ffffff38; font-size: .91rem; letter-spacing: -.02em; color: #d5dbd7; }
@@ -471,8 +490,8 @@ footer { background: #17251e; color: #fff; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pill .icon, .social .icon, .read .icon { transition: transform .16s ease-out; }
-  .project:hover .right { transform: translateX(3px); }
-  .project:hover .upRight, a:hover .upRight { transform: translate(2px,-2px); }
+  .read:hover .right { transform: translateX(3px); }
+  a:hover .upRight { transform: translate(2px,-2px); }
   .pill:hover .down { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -481,12 +500,13 @@ footer { background: #17251e; color: #fff; }
 
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-.crumb span:first-of-type { color: #888d87; }
+.crumb span:first-of-type { color: #6f756f; }
 .lead { padding-block: clamp(32px,4.2vw,64px) clamp(40px,4.7vw,74px); text-align: center; }
 .eyebrow, .num { color: var(--green); font-size: 1.04rem; font-weight: 580; letter-spacing: -.02em; }
 .lead .context { margin-top: 13px; }
 .lead h1 { margin: 22px auto 24px; font-size: clamp(2.55rem,5.15vw,4.9rem); line-height: 1.07; letter-spacing: -.046em; max-width: 15.6em; }
-.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); }
+.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); text-wrap: balance; }
+.case time { white-space: nowrap; }
 .cover .showcase { aspect-ratio: 2.03; }
 .cover .stage { width: 62%; margin: auto; }
 .cover .desktop { width: 93%; left: -1%; top: 13%; }
@@ -507,7 +527,7 @@ footer { background: #17251e; color: #fff; }
 .case .cover figcaption[data-alt-caption] { margin-top: 8px; }
 .case figcaption { margin-top: 16px; color: var(--text); font-size: .97rem; letter-spacing: -.012em; text-align: center; line-height: 1.48; text-wrap: pretty; }
 .split { display: grid; grid-template-columns: 40fr 53fr; gap: 7%; }
-.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: pretty; }
+.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
 .case .split p { font-size: clamp(1.05rem,1.42vw,1.29rem); line-height: 1.55; }
 .summary, .validation, .decision { margin-block: var(--space); }
 .results { margin-top: clamp(40px,5vw,72px); }
@@ -620,7 +640,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .outcomes { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 45px; }
   .outcomes .icon { display: block; position: absolute; top: -32px; left: calc(50% - .58em); color: var(--text); }
   .pager { font-size: .88rem; gap: 12px; padding-block: 22px; }
-  .pager a { gap: 6px; }
+  .pager a { gap: 6px; text-wrap: balance; }
+  .pager a:last-child { text-align: right; }
   .canvas { width: 95vw; }
 }
 </style></head>
@@ -638,8 +659,8 @@ html:has(dialog[open]) { overflow: hidden; }
     <header class="lead">
       <div class="eyebrow">iGMS · Hiring exercise</div>
       <ul class="chips context" aria-label="Project context"><li>Hospitality SaaS</li><li>Shared inbox</li><li>Team handoffs</li><li>Reply templates</li></ul>
-      <h1>Designing a guest inbox for hosts who manage multiple properties</h1>
-      <p>I explored how a host and their assistants could see which property a conversation belongs to and decide which guest needs a reply first. This was a hiring exercise.</p>
+      <h1>A guest got a reply. Did anyone fix the problem?</h1>
+      <p>A guest reports a broken air conditioner. An assistant replies, and the host calls a technician. Who checks that the room is cooler? I designed a shared inbox concept that keeps the next action and its owner beside the conversation.</p>
     </header>
     <figure class="cover"><div class="covers">
     <div class="showcase igms" aria-hidden="true">
@@ -655,22 +676,22 @@ html:has(dialog[open]) { overflow: hidden; }
     <button class="cover-toggle" type="button" aria-label="Alternate iGMS cover" aria-pressed="false" hidden>
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
-  </div><figcaption data-alt-caption="A reply with a missing check-in time and the mobile message queue.">The guest inbox and a private handoff to the next teammate.</figcaption></figure>
+  </div><figcaption data-alt-caption="A draft with a missing check-in time and the mobile queue of guest messages.">The team can move from a guest conversation to a private handoff.</figcaption></figure>
     <section class="summary">
-      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I mapped staff roles, designed the mobile queue and reply templates, and later explored desktop layouts and simultaneous handoffs.</dd><dt>Users</dt><dd>A host and two or three assistants handling messages for 20–30 rental listings.</dd><dt>Scope</dt><dd>This hiring exercise uses sample reservations and guest messages. The interface is a design concept.</dd></dl></div>
-      <div class="results split"><div><h3>Design outcomes</h3><p>Hiring exercise · Design concept</p></div>
-        <ul><li>I designed handoff around one accountable teammate and a private note. A resolved request can reopen with its history intact if the guest writes again.</li><li>I made templates open as drafts with booking details in view. If a required detail is missing, the prototype prevents sending the incomplete reply.</li></ul>
+      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I mapped staff responsibilities and designed the mobile inbox and reply templates. I later explored desktop layouts and what happens when two people try to hand off the same request.</dd><dt>Users</dt><dd>A host and two or three assistants managing 20 to 30 rental listings in the exercise scenario.</dd><dt>Scope</dt><dd>A design concept for a hiring exercise, illustrated with sample reservations and messages.</dd></dl></div>
+      <div class="results split"><div><h3>How the inbox handles an open request</h3><p>Hiring exercise · Design concept</p></div>
+        <ul><li>Each handoff assigns one person to the follow-up and includes a private note. If the guest writes again, the team can reopen the request with its history intact.</li><li>A reply template opens as an editable draft. Missing booking details block sending until the team fills them in.</li></ul>
       </div>
     </section>
-    <section class="challenge split"><h2>The design challenge</h2><p>A guest reports a broken air conditioner. An assistant replies and the host calls a technician. The repair is marked complete, but who will ask whether the room is actually cooler?</p></section>
+    <section class="challenge split"><h2>A read message can still need action</h2><p>At shift change, the incoming assistant can see that someone replied. That tells them very little about the repair. I kept the reservation, the next task, and the teammate responsible for it in view so the team can pick up where the last shift left off.</p></section>
     
       <section class="decision">
-        <div class="split"><h2><span class="num">01</span>Give each follow-up one owner</h2><p>Reading a message does not resolve the guest’s request. I kept the next action and reservation beside the conversation. A handoff names one responsible person and includes a private note, so the team can change shifts without sending the guest a duplicate reply.</p></div>
+        <div class="split"><h2><span class="num">01</span>Give the follow-up to one person</h2><p>The outgoing assistant can leave a private note about the technician and assign the follow-up to one teammate. If the guest writes back after the team closes the request, the conversation can reopen with the previous messages intact.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Give each follow-up one owner">
-          <button type="button" aria-pressed="true" data-caption="The assistant can see the conversation, reservation and next step together.">Inbox</button><button type="button" aria-pressed="false" data-caption="Reviewing an assignment shows the next owner and the private note.">Handoff</button>
+        <div class="choices" role="group" aria-label="Give the follow-up to one person">
+          <button type="button" aria-pressed="true" data-caption="The conversation, booking details, and next action appear together.">Inbox</button><button type="button" aria-pressed="false" data-caption="The outgoing teammate checks the new owner and private note before handing over the request.">Handoff</button>
         </div>
       </div>
       
@@ -685,16 +706,16 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>The assistant can see the conversation, reservation and next step together.</figcaption>
+    <figcaption>The conversation, booking details, and next action appear together.</figcaption>
   </figure>
       </section>
       <section class="decision">
-        <div class="split"><h2><span class="num">02</span>Check a template before sending</h2><p>A guest asks about arriving at 11 a.m. The reservation might give a standard check-in time, but it cannot promise that housekeeping will finish early. I made the template an editable draft and blocked sending if a required booking detail was missing.</p></div>
+        <div class="split"><h2><span class="num">02</span>Check the booking before promising a time</h2><p>A guest asks to arrive at <time datetime="11:00">11 a.m.</time> The reservation may list a standard check-in time, but only the team can confirm early access. I made templates open as drafts with the booking in view. If a required detail is missing, the assistant must fill it in before sending.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Check a template before sending">
-          <button type="button" aria-pressed="true" data-caption="A missing check-in time is flagged before the reply can be sent.">Review reply</button><button type="button" aria-pressed="false" data-caption="The mobile inbox shows which conversations need attention and who is handling them.">Mobile queue</button>
+        <div class="choices" role="group" aria-label="Check the booking before promising a time">
+          <button type="button" aria-pressed="true" data-caption="The draft flags a missing check-in time before the assistant can send it.">Review reply</button><button type="button" aria-pressed="false" data-caption="The queue shows which conversations need attention and who is handling each one.">Mobile queue</button>
         </div>
       </div>
       
@@ -709,12 +730,12 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>A missing check-in time is flagged before the reply can be sent.</figcaption>
+    <figcaption>The draft flags a missing check-in time before the assistant can send it.</figcaption>
   </figure>
       </section>
     <section class="validation split">
       <h2>What I’d validate next</h2>
-      <p>I’d ask two assistants to hand over the same issue at shift change. Then I’d ask each person who will contact the guest next and what information that person already has.</p>
+      <p>I’d have two assistants try to hand off the same request during a shift change. I’d ask each of them who will contact the guest next and what that person needs to know. I’d also check whether a missing check-in time stops an incomplete reply.</p>
     </section>
     <nav class="pager" aria-label="Case studies">
       <a href="/#more-work"><svg class="icon left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Back to more work</a>
@@ -724,10 +745,11 @@ html:has(dialog[open]) { overflow: hidden; }
 <footer id="contact">
     <div class="wrap">
       <div class="reach">
-        <h2>Let’s talk about your product</h2>
-        <p>I’m open to fully remote Product Designer roles with international teams. If you’re working on a product with a workflow that has become hard to use, I’d like to hear about it.</p>
+        <h2>Hiring a product designer?</h2>
+        <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a class="pill " href="mailto:nchuprikov12@gmail.com" >Send an email<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
@@ -785,7 +807,6 @@ header.addEventListener('focusout', e => {
 });
 
 for (const covers of document.querySelectorAll('.covers')) {
-  const project = covers.closest('.project') || covers;
   const button = covers.querySelector('.cover-toggle');
   const caption = covers.parentElement.querySelector('figcaption[data-alt-caption]');
   const initialCaption = caption?.textContent;
@@ -798,25 +819,38 @@ for (const covers of document.querySelectorAll('.covers')) {
   const toggleCover = () => show(!covers.classList.contains('is-alt'));
 
   // Use the actual pointer on hybrid devices. A tap also fires pointerenter.
-  project.addEventListener('pointerenter', event => {
+  covers.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') show(true);
   });
-  project.addEventListener('pointerleave', event => {
+  covers.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') show(false);
   });
-  const mark = button.querySelector('.cover-mark');
-  mark.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = mark.getBoundingClientRect();
-    show(event.clientX >= rect.left + rect.width/2);
-  });
+  if (covers.closest('.project')) {
+    const showcase = covers.querySelector('.showcase');
+    const visibleScreen = target => {
+      const stage = covers.classList.contains('is-alt') ? showcase.lastElementChild : showcase.firstElementChild;
+      return stage.contains(target?.closest('.desktop, .phone'));
+    };
+    // Mobile browsers may retarget a tap in a narrow gap to the nearest image.
+    // Check the real contact point, then wait for a click so scrolling stays inert.
+    let startedOnScreen = false;
+    showcase.addEventListener('pointerdown', event => {
+      startedOnScreen = visibleScreen(document.elementFromPoint(event.clientX, event.clientY));
+    });
+    showcase.addEventListener('click', event => {
+      if (startedOnScreen && visibleScreen(event.target)) toggleCover();
+    });
+  } else {
+    const mark = button.querySelector('.cover-mark');
+    mark.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = mark.getBoundingClientRect();
+      show(event.clientX >= rect.left + rect.width/2);
+    });
+  }
   button.addEventListener('click', toggleCover);
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') show(false);
-  });
-  project.addEventListener('click', event => {
-    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') toggleCover();
   });
   button.hidden = false;
 }

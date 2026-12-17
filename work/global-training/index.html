@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Global Training Case Study | Nikolai Chuprikov</title>
-  <meta name="description" content="I designed and built member and coach views, turning the founder’s training method into dated workouts, an editable program, and a shared record of progress.">
+  <meta name="description" content="How I turned a coach’s method into a working training platform and later prototyped a log that separates planned workouts from completed sets.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Global Training Case Study | Nikolai Chuprikov">
-  <meta property="og:description" content="I designed and built member and coach views, turning the founder’s training method into dated workouts, an editable program, and a shared record of progress.">
+  <meta property="og:description" content="How I turned a coach’s method into a working training platform and later prototyped a log that separates planned workouts from completed sets.">
   
   
   
@@ -258,6 +258,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 }
 .chips li { padding: 6px 12px; border-radius: 24px; max-width: 100%; text-wrap: balance; }
 .context { display: block; margin: -3px; text-wrap: balance; }
+.story .context { margin-right: 0; }
 .context li { display: inline-block; margin: 3px; padding-inline: 9px; vertical-align: middle; background: var(--tag); }
 .context li:last-child { margin-right: 0; }
 .benefit { margin-top: 22px; }
@@ -266,7 +267,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   content: ""; flex: none; width: .62em; height: .31em; border: solid currentColor; border-width: 0 0 1.7px 1.7px;
   transform: translateY(-.09em) rotate(-45deg);
 }
-.story h3 { margin-top: 24px; text-wrap: pretty; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
+.story h3 { margin-top: 24px; text-wrap: balance; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
 .story p { margin-top: 16px; color: #464a48; }
 .read {
   width: fit-content; max-width: 100%; min-height: 52px; margin-top: 32px; padding: 12px 21px;
@@ -303,6 +304,16 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .cover-toggle {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px;
   display: flex; align-items: flex-end; justify-content: center; color: var(--accent);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Let the card background, gaps and pagination dots pass through. Keep the
+   first screen under the pointer during a crossfade to a smaller mockup. */
+.project .covers { pointer-events: none; }
+.project .covers:is(:not(.is-alt), :hover) .stage:first-child :is(.desktop, .phone),
+.project .covers.is-alt .stage:last-child :is(.desktop, .phone) {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .cover-mark { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
@@ -366,6 +377,14 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .compact .story p { margin-bottom: 20px; }
 .compact .benefit { margin-top: auto; }
 .compact .read { margin-top: 24px; }
+/* Keep each pair of stories aligned when one status needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 791px) {
+    .compact { display: grid; grid-template-columns: minmax(0,1fr); grid-row: span 2; grid-template-rows: subgrid; }
+    .compact .product { place-self: start center; }
+    .compact .story h3 { max-width: 14em; }
+  }
+}
 .compact .desktop { width: 90%; top: 1.4%; }
 .compact .phone { width: 24%; }
 .compact .vmv-vpn .desktop { top: 6%; }
@@ -403,7 +422,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 footer { background: #17251e; color: #fff; }
 .reach { text-align: center; padding-block: var(--space); }
 .reach h2 { font-size: clamp(2.6rem, 5.8vw, 5.75rem); }
-.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; }
+.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; text-wrap: balance; }
 .reach .primary { color: var(--ink); background: #f5f7f3; }
 .reach .pill:not(.primary) { border-color: #6f7a70; }
 .credit { justify-content: space-between; gap: 15px; padding-block: 22px; border-top: 1px solid #ffffff38; font-size: .91rem; letter-spacing: -.02em; color: #d5dbd7; }
@@ -471,8 +490,8 @@ footer { background: #17251e; color: #fff; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pill .icon, .social .icon, .read .icon { transition: transform .16s ease-out; }
-  .project:hover .right { transform: translateX(3px); }
-  .project:hover .upRight, a:hover .upRight { transform: translate(2px,-2px); }
+  .read:hover .right { transform: translateX(3px); }
+  a:hover .upRight { transform: translate(2px,-2px); }
   .pill:hover .down { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -481,12 +500,13 @@ footer { background: #17251e; color: #fff; }
 
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-.crumb span:first-of-type { color: #888d87; }
+.crumb span:first-of-type { color: #6f756f; }
 .lead { padding-block: clamp(32px,4.2vw,64px) clamp(40px,4.7vw,74px); text-align: center; }
 .eyebrow, .num { color: var(--green); font-size: 1.04rem; font-weight: 580; letter-spacing: -.02em; }
 .lead .context { margin-top: 13px; }
 .lead h1 { margin: 22px auto 24px; font-size: clamp(2.55rem,5.15vw,4.9rem); line-height: 1.07; letter-spacing: -.046em; max-width: 15.6em; }
-.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); }
+.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); text-wrap: balance; }
+.case time { white-space: nowrap; }
 .cover .showcase { aspect-ratio: 2.03; }
 .cover .stage { width: 62%; margin: auto; }
 .cover .desktop { width: 93%; left: -1%; top: 13%; }
@@ -507,7 +527,7 @@ footer { background: #17251e; color: #fff; }
 .case .cover figcaption[data-alt-caption] { margin-top: 8px; }
 .case figcaption { margin-top: 16px; color: var(--text); font-size: .97rem; letter-spacing: -.012em; text-align: center; line-height: 1.48; text-wrap: pretty; }
 .split { display: grid; grid-template-columns: 40fr 53fr; gap: 7%; }
-.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: pretty; }
+.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
 .case .split p { font-size: clamp(1.05rem,1.42vw,1.29rem); line-height: 1.55; }
 .summary, .validation, .decision { margin-block: var(--space); }
 .results { margin-top: clamp(40px,5vw,72px); }
@@ -620,7 +640,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .outcomes { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 45px; }
   .outcomes .icon { display: block; position: absolute; top: -32px; left: calc(50% - .58em); color: var(--text); }
   .pager { font-size: .88rem; gap: 12px; padding-block: 22px; }
-  .pager a { gap: 6px; }
+  .pager a { gap: 6px; text-wrap: balance; }
+  .pager a:last-child { text-align: right; }
   .canvas { width: 95vw; }
 }
 </style></head>
@@ -636,10 +657,10 @@ html:has(dialog[open]) { overflow: hidden; }
 <main id="main" tabindex="-1"><article class="case wrap study" data-case="global-training">
     <nav aria-label="Breadcrumb" class="crumb"><a href="/#more-work">More work</a><span>/</span><span aria-current="page">Global Training</span></nav>
     <header class="lead">
-      <div class="eyebrow">Global Training</div>
-      <ul class="chips context" aria-label="Project context"><li>Fitness platform</li><li>Personalized programs</li><li>Workout logging</li><li>Coach workspace</li></ul>
-      <h1>Giving athletes and coaches one place to manage a training plan</h1>
-      <p>I designed and built member and coach views, turning the founder’s training method into dated workouts, an editable program, and a shared record of progress.</p>
+      <div class="eyebrow">Global Training · Coaching platform</div>
+      <ul class="chips context" aria-label="Project context"><li>Fitness</li><li>Training plans</li><li>Workout logging</li><li>Coaching tools</li></ul>
+      <h1>What the coach planned and what the member lifted</h1>
+      <p>A coach prescribes a weight for the next set. The member lifts something lighter. I turned the founder’s coaching method into a training platform, then prototyped a way to record the difference between a target and a completed set.</p>
     </header>
     <figure class="cover"><div class="covers">
     <div class="showcase global-training" aria-hidden="true">
@@ -655,22 +676,22 @@ html:has(dialog[open]) { overflow: hidden; }
     <button class="cover-toggle" type="button" aria-label="Alternate Global Training cover" aria-pressed="false" hidden>
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
-  </div><figcaption data-alt-caption="The coach can review weight trends and send a change to the schedule.">A full-body workout on desktop and a set log on a phone.</figcaption></figure>
+  </div><figcaption data-alt-caption="The coach can review changes in weight and send an updated workout date.">The workout plan on desktop and a single set ready to log on mobile.</figcaption></figure>
     <section class="summary">
-      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I translated the founder’s training rules into a plan generator in Make and designed the member and coach workspaces.</dd><dt>Users</dt><dd>Members following a personal program and coaches adjusting their training load.</dd><dt>Scope</dt><dd>I built the service and handed it over to the client. The English screens show later prototype work with example training data.</dd></dl></div>
-      <div class="results split"><div><h3>Design outcomes</h3><p>Built and handed over · Logging refinements shown in prototype</p></div>
-        <ul><li>I translated the coach’s training rules into software that generates a member’s initial program. The coach can still change individual workouts and training loads.</li><li>In the portfolio prototype, I separated suggested reps and weights from completed sets. A prefilled value stays a suggestion until the member confirms it.</li></ul>
+      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I designed the member and coach workspaces, turned the founder’s training rules into a plan generator in Make, and built the service.</dd><dt>Users</dt><dd>Members following a personal program and coaches adjusting workouts and training loads.</dd><dt>Scope</dt><dd>I launched the platform and handed it over to the client. The English screens show later prototype work with sample training data.</dd></dl></div>
+      <div class="results split"><div><h3>From the first program to a training log</h3><p>Launched and handed over · Logging updates in prototype</p></div>
+        <ul><li>I automated the first draft of each program and gave coaches control over individual workouts and training loads.</li><li>In the prototype, the training log records a set only when the member confirms the weight and reps.</li></ul>
       </div>
     </section>
-    <section class="challenge split"><h2>The design challenge</h2><p>A coach writes, “Let’s move Monday’s workout to Wednesday.” The calendar still says Monday. Similar conflicts arise when the system records the suggested weight even though the member lifted something else.</p></section>
+    <section class="challenge split"><h2>A suggestion can look like a result</h2><p>A prefilled weight saves typing when a member follows the plan. If it also counts as a completed set, a coach might increase the load based on work the member never did. A similar problem appears when a coach moves a workout in a message but the calendar still shows the old date.</p></section>
     
       <section class="decision">
-        <div class="split"><h2><span class="num">01</span>Separate a plan from a training log</h2><p>The coach’s rules generate a starting program. During a session the member can use the suggested reps and weight as a starting point. In my prototype, only a confirmed set becomes part of the record the coach reviews.</p></div>
+        <div class="split"><h2><span class="num">01</span>Count a set when the member confirms it</h2><p>The program generator provides a starting point. In the logging prototype, I used the planned weight and reps as editable suggestions. The member can accept them or record different values. Until they confirm the set, the coach sees no completed entry.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Separate a plan from a training log">
-          <button type="button" aria-pressed="true" data-caption="A workout groups exercises, instructions and progress for the session.">Workout</button><button type="button" aria-pressed="false" data-caption="The member can adjust the suggested values before confirming a set.">Set log</button>
+        <div class="choices" role="group" aria-label="Count a set when the member confirms it">
+          <button type="button" aria-pressed="true" data-caption="The workout brings exercises, instructions, and progress together.">Workout</button><button type="button" aria-pressed="false" data-caption="The member can edit the suggested weight and reps before confirming the set.">Set log</button>
         </div>
       </div>
       
@@ -685,16 +706,16 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>A workout groups exercises, instructions and progress for the session.</figcaption>
+    <figcaption>The workout brings exercises, instructions, and progress together.</figcaption>
   </figure>
       </section>
       <section class="decision">
-        <div class="split"><h2><span class="num">02</span>Keep messages and schedules in sync</h2><p>I gave the coach a view of changes over time. A gap in the log stays a missing entry. For a rescheduled session, the reply includes the new date and a link to the updated plan so the member can check the change immediately.</p></div>
+        <div class="split"><h2><span class="num">02</span>Show what changed before the next workout</h2><p>When a coach adjusts a program, missing data matters. I kept gaps in the log visible and paired trends with individual entries. If the coach moves Monday’s workout to Wednesday, the reply includes the new date and a link to the updated plan.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Keep messages and schedules in sync">
-          <button type="button" aria-pressed="true" data-caption="The coach sees a weight trend alongside individual entries.">Trends</button><button type="button" aria-pressed="false" data-caption="A reply confirms the new workout date and links back to the plan.">Plan change</button>
+        <div class="choices" role="group" aria-label="Show what changed before the next workout">
+          <button type="button" aria-pressed="true" data-caption="The coach can check individual entries alongside the weight trend.">Trends</button><button type="button" aria-pressed="false" data-caption="The reply gives the revised workout date and links to the updated plan.">Plan change</button>
         </div>
       </div>
       
@@ -709,12 +730,12 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>The coach sees a weight trend alongside individual entries.</figcaption>
+    <figcaption>The coach can check individual entries alongside the weight trend.</figcaption>
   </figure>
       </section>
     <section class="validation split">
       <h2>What I’d validate next</h2>
-      <p>I’d test logging a set offline and reconnecting. Then I’d check that the coach received it once and that a rescheduled workout has the same date in the reply and the calendar.</p>
+      <p>I’d ask a member to log a lighter set and a coach to move the next workout. I’d check whether the coach could identify the actual weight and whether both people gave the same date for the next session.</p>
     </section>
     <nav class="pager" aria-label="Case studies">
       <a href="/#more-work"><svg class="icon left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Back to more work</a>
@@ -724,10 +745,11 @@ html:has(dialog[open]) { overflow: hidden; }
 <footer id="contact">
     <div class="wrap">
       <div class="reach">
-        <h2>Let’s talk about your product</h2>
-        <p>I’m open to fully remote Product Designer roles with international teams. If you’re working on a product with a workflow that has become hard to use, I’d like to hear about it.</p>
+        <h2>Hiring a product designer?</h2>
+        <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a class="pill " href="mailto:nchuprikov12@gmail.com" >Send an email<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
@@ -785,7 +807,6 @@ header.addEventListener('focusout', e => {
 });
 
 for (const covers of document.querySelectorAll('.covers')) {
-  const project = covers.closest('.project') || covers;
   const button = covers.querySelector('.cover-toggle');
   const caption = covers.parentElement.querySelector('figcaption[data-alt-caption]');
   const initialCaption = caption?.textContent;
@@ -798,25 +819,38 @@ for (const covers of document.querySelectorAll('.covers')) {
   const toggleCover = () => show(!covers.classList.contains('is-alt'));
 
   // Use the actual pointer on hybrid devices. A tap also fires pointerenter.
-  project.addEventListener('pointerenter', event => {
+  covers.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') show(true);
   });
-  project.addEventListener('pointerleave', event => {
+  covers.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') show(false);
   });
-  const mark = button.querySelector('.cover-mark');
-  mark.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = mark.getBoundingClientRect();
-    show(event.clientX >= rect.left + rect.width/2);
-  });
+  if (covers.closest('.project')) {
+    const showcase = covers.querySelector('.showcase');
+    const visibleScreen = target => {
+      const stage = covers.classList.contains('is-alt') ? showcase.lastElementChild : showcase.firstElementChild;
+      return stage.contains(target?.closest('.desktop, .phone'));
+    };
+    // Mobile browsers may retarget a tap in a narrow gap to the nearest image.
+    // Check the real contact point, then wait for a click so scrolling stays inert.
+    let startedOnScreen = false;
+    showcase.addEventListener('pointerdown', event => {
+      startedOnScreen = visibleScreen(document.elementFromPoint(event.clientX, event.clientY));
+    });
+    showcase.addEventListener('click', event => {
+      if (startedOnScreen && visibleScreen(event.target)) toggleCover();
+    });
+  } else {
+    const mark = button.querySelector('.cover-mark');
+    mark.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = mark.getBoundingClientRect();
+      show(event.clientX >= rect.left + rect.width/2);
+    });
+  }
   button.addEventListener('click', toggleCover);
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') show(false);
-  });
-  project.addEventListener('click', event => {
-    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') toggleCover();
   });
   button.hidden = false;
 }
