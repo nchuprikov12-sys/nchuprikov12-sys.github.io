@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Mème Parfum Case Study | Nikolai Chuprikov</title>
-  <meta name="description" content="I redesigned the storefront and customer account, connecting sign-in, the loyalty card, and checkout. Guests could still use a promo code without joining the loyalty program.">
+  <meta name="description" content="I redesigned Mème Parfum’s store and customer account, connecting fragrance samples to full bottles and giving members a choice of discounts.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Mème Parfum Case Study | Nikolai Chuprikov">
-  <meta property="og:description" content="I redesigned the storefront and customer account, connecting sign-in, the loyalty card, and checkout. Guests could still use a promo code without joining the loyalty program.">
+  <meta property="og:description" content="I redesigned Mème Parfum’s store and customer account, connecting fragrance samples to full bottles and giving members a choice of discounts.">
   
   
   
@@ -258,6 +258,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 }
 .chips li { padding: 6px 12px; border-radius: 24px; max-width: 100%; text-wrap: balance; }
 .context { display: block; margin: -3px; text-wrap: balance; }
+.story .context { margin-right: 0; }
 .context li { display: inline-block; margin: 3px; padding-inline: 9px; vertical-align: middle; background: var(--tag); }
 .context li:last-child { margin-right: 0; }
 .benefit { margin-top: 22px; }
@@ -266,7 +267,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   content: ""; flex: none; width: .62em; height: .31em; border: solid currentColor; border-width: 0 0 1.7px 1.7px;
   transform: translateY(-.09em) rotate(-45deg);
 }
-.story h3 { margin-top: 24px; text-wrap: pretty; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
+.story h3 { margin-top: 24px; text-wrap: balance; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
 .story p { margin-top: 16px; color: #464a48; }
 .read {
   width: fit-content; max-width: 100%; min-height: 52px; margin-top: 32px; padding: 12px 21px;
@@ -303,6 +304,16 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .cover-toggle {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px;
   display: flex; align-items: flex-end; justify-content: center; color: var(--accent);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Let the card background, gaps and pagination dots pass through. Keep the
+   first screen under the pointer during a crossfade to a smaller mockup. */
+.project .covers { pointer-events: none; }
+.project .covers:is(:not(.is-alt), :hover) .stage:first-child :is(.desktop, .phone),
+.project .covers.is-alt .stage:last-child :is(.desktop, .phone) {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .cover-mark { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
@@ -366,6 +377,14 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .compact .story p { margin-bottom: 20px; }
 .compact .benefit { margin-top: auto; }
 .compact .read { margin-top: 24px; }
+/* Keep each pair of stories aligned when one status needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 791px) {
+    .compact { display: grid; grid-template-columns: minmax(0,1fr); grid-row: span 2; grid-template-rows: subgrid; }
+    .compact .product { place-self: start center; }
+    .compact .story h3 { max-width: 14em; }
+  }
+}
 .compact .desktop { width: 90%; top: 1.4%; }
 .compact .phone { width: 24%; }
 .compact .vmv-vpn .desktop { top: 6%; }
@@ -403,7 +422,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 footer { background: #17251e; color: #fff; }
 .reach { text-align: center; padding-block: var(--space); }
 .reach h2 { font-size: clamp(2.6rem, 5.8vw, 5.75rem); }
-.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; }
+.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; text-wrap: balance; }
 .reach .primary { color: var(--ink); background: #f5f7f3; }
 .reach .pill:not(.primary) { border-color: #6f7a70; }
 .credit { justify-content: space-between; gap: 15px; padding-block: 22px; border-top: 1px solid #ffffff38; font-size: .91rem; letter-spacing: -.02em; color: #d5dbd7; }
@@ -471,8 +490,8 @@ footer { background: #17251e; color: #fff; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pill .icon, .social .icon, .read .icon { transition: transform .16s ease-out; }
-  .project:hover .right { transform: translateX(3px); }
-  .project:hover .upRight, a:hover .upRight { transform: translate(2px,-2px); }
+  .read:hover .right { transform: translateX(3px); }
+  a:hover .upRight { transform: translate(2px,-2px); }
   .pill:hover .down { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -481,12 +500,13 @@ footer { background: #17251e; color: #fff; }
 
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-.crumb span:first-of-type { color: #888d87; }
+.crumb span:first-of-type { color: #6f756f; }
 .lead { padding-block: clamp(32px,4.2vw,64px) clamp(40px,4.7vw,74px); text-align: center; }
 .eyebrow, .num { color: var(--green); font-size: 1.04rem; font-weight: 580; letter-spacing: -.02em; }
 .lead .context { margin-top: 13px; }
 .lead h1 { margin: 22px auto 24px; font-size: clamp(2.55rem,5.15vw,4.9rem); line-height: 1.07; letter-spacing: -.046em; max-width: 15.6em; }
-.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); }
+.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); text-wrap: balance; }
+.case time { white-space: nowrap; }
 .cover .showcase { aspect-ratio: 2.03; }
 .cover .stage { width: 62%; margin: auto; }
 .cover .desktop { width: 93%; left: -1%; top: 13%; }
@@ -507,7 +527,7 @@ footer { background: #17251e; color: #fff; }
 .case .cover figcaption[data-alt-caption] { margin-top: 8px; }
 .case figcaption { margin-top: 16px; color: var(--text); font-size: .97rem; letter-spacing: -.012em; text-align: center; line-height: 1.48; text-wrap: pretty; }
 .split { display: grid; grid-template-columns: 40fr 53fr; gap: 7%; }
-.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: pretty; }
+.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
 .case .split p { font-size: clamp(1.05rem,1.42vw,1.29rem); line-height: 1.55; }
 .summary, .validation, .decision { margin-block: var(--space); }
 .results { margin-top: clamp(40px,5vw,72px); }
@@ -620,7 +640,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .outcomes { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 45px; }
   .outcomes .icon { display: block; position: absolute; top: -32px; left: calc(50% - .58em); color: var(--text); }
   .pager { font-size: .88rem; gap: 12px; padding-block: 22px; }
-  .pager a { gap: 6px; }
+  .pager a { gap: 6px; text-wrap: balance; }
+  .pager a:last-child { text-align: right; }
   .canvas { width: 95vw; }
 }
 </style></head>
@@ -636,10 +657,10 @@ html:has(dialog[open]) { overflow: hidden; }
 <main id="main" tabindex="-1"><article class="case wrap study" data-case="meme-parfum">
     <nav aria-label="Breadcrumb" class="crumb"><a href="/#more-work">More work</a><span>/</span><span aria-current="page">Mème Parfum</span></nav>
     <header class="lead">
-      <div class="eyebrow">Mème Parfum</div>
-      <ul class="chips context" aria-label="Project context"><li>Fragrance e-commerce</li><li>Cart &amp; promotions</li><li>Loyalty</li><li>Order history</li></ul>
-      <h1>Bringing loyalty and checkout into one shopping journey</h1>
-      <p>I redesigned the storefront and customer account, connecting sign-in, the loyalty card, and checkout. Guests could still use a promo code without joining the loyalty program.</p>
+      <div class="eyebrow">Mème Parfum · Online fragrance store</div>
+      <ul class="chips context" aria-label="Project context"><li>Fragrance e-commerce</li><li>Discovery sets</li><li>Loyalty</li><li>Checkout</li></ul>
+      <h1>From a sample to a full bottle</h1>
+      <p>A shopper remembers a mango scent from a discovery set but has forgotten its name. I redesigned the store and customer account so shoppers could find the bottle through the set and choose which discount to use at checkout.</p>
     </header>
     <figure class="cover"><div class="covers">
     <div class="showcase meme-parfum" aria-hidden="true">
@@ -655,22 +676,22 @@ html:has(dialog[open]) { overflow: hidden; }
     <button class="cover-toggle" type="button" aria-label="Alternate Mème Parfum cover" aria-pressed="false" hidden>
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
-  </div><figcaption data-alt-caption="Guest checkout and a member’s Pearl Card balance.">The discovery set and an individual fragrance in the same collection.</figcaption></figure>
+  </div><figcaption data-alt-caption="Guests can use a promo code. Members can check their Pearl Card balance.">The discovery set and an individual fragrance from the same collection.</figcaption></figure>
     <section class="summary">
-      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I designed the store and account, built the responsive pages in Tilda and worked out the discount rules with the client.</dd><dt>Users</dt><dd>First-time fragrance shoppers, returning customers and Pearl Card members.</dd><dt>Scope</dt><dd>The updated store and account launched in November 2025. I later prototyped reordering one fragrance from a past purchase.</dd></dl></div>
-      <div class="results split"><div><h3>Design outcomes</h3><p>Store and account launched · Single-item reorder is a prototype</p></div>
-        <ul><li>I kept the promo field available to guests. Signed-in shoppers can choose a promo code or their personal discount without the two stacking.</li><li>I brought past orders, delivery status and loyalty points into one account. In the later prototype, shoppers can reorder one fragrance without adding everything from the previous order.</li></ul>
+      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I researched the shopping journey, designed the store and account, and built the responsive pages in Tilda. The client and I defined how discounts would work.</dd><dt>Users</dt><dd>First-time shoppers, returning customers, and Pearl Card members.</dd><dt>Scope</dt><dd>The redesigned store and account launched on November 17, 2025. I later prototyped a way to reorder one fragrance from a past purchase.</dd></dl></div>
+      <div class="results split"><div><h3>What shipped with the redesign</h3><p>Store and account launched · Single-item reorder prototype</p></div>
+        <ul><li>I linked each sample in the discovery set to its full-size bottle, giving shoppers a route back to a scent they remember.</li><li>Guests can use promo codes without signing in. Pearl Card members can choose a code or their personal discount.</li></ul>
       </div>
     </section>
-    <section class="challenge split"><h2>The design challenge</h2><p>A shopper trying a scent for the first time wants to know what is in the discovery set. A returning shopper might remember the scent of mango but forget the name on the bottle. Both need a short path to the same product.</p></section>
+    <section class="challenge split"><h2>A familiar scent and two possible discounts</h2><p>The shopper might remember the set, the fruit, or the packaging. A search by name assumes they know more. Once they find the bottle, checkout presents a second decision. A promo code may be worth more than the discount on their card.</p></section>
     
       <section class="decision">
-        <div class="split"><h2><span class="num">01</span>Connect each sample to its bottle</h2><p>The archived prices for a bottle of Mango and a set of ten samples were only ₽90 apart. I made the contents of the set visible and linked each sample to its full-size bottle. In the later reorder flow, an order record gives returning shoppers another route to that bottle.</p></div>
+        <div class="split"><h2><span class="num">01</span>Give every sample a path to the bottle</h2><p>At the time of the redesign, the price difference between a ten-sample set and a bottle of Mango was just ₽90. I showed what came in the set and linked each sample to its own product page. A shopper could compare the formats before choosing.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Connect each sample to its bottle">
-          <button type="button" aria-pressed="true" data-caption="The set page shows the sample format and price before the shopper adds it to the cart.">Discovery sets</button><button type="button" aria-pressed="false" data-caption="Sunrise Hour Mango has a dedicated product page on mobile.">Fragrance</button>
+        <div class="choices" role="group" aria-label="Give every sample a path to the bottle">
+          <button type="button" aria-pressed="true" data-caption="The set page shows the sample format and price before checkout.">Discovery sets</button><button type="button" aria-pressed="false" data-caption="The mobile product page identifies the fragrance as Sunrise Hour Mango.">Fragrance</button>
         </div>
       </div>
       
@@ -685,16 +706,16 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>The set page shows the sample format and price before the shopper adds it to the cart.</figcaption>
+    <figcaption>The set page shows the sample format and price before checkout.</figcaption>
   </figure>
       </section>
       <section class="decision">
-        <div class="split"><h2><span class="num">02</span>Let the shopper pick the discount</h2><p>Automatically applying the card discount could cost a member a better offer. I kept the promo field open to guests and gave signed-in customers a choice between the code and their personal discount. Only one can apply to the order.</p></div>
+        <div class="split"><h2><span class="num">02</span>Apply one discount at a time</h2><p>Only one discount could apply to an order. Applying the Pearl Card discount automatically could cost a member a better deal. I kept the promo field visible to guests and gave members a choice at checkout. They could check their points, past orders, and delivery status in their account.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Let the shopper pick the discount">
-          <button type="button" aria-pressed="true" data-caption="The promo field is available before sign-in.">Guest cart</button><button type="button" aria-pressed="false" data-caption="Members can check their points, card and reward history in their account.">Pearl Card</button>
+        <div class="choices" role="group" aria-label="Apply one discount at a time">
+          <button type="button" aria-pressed="true" data-caption="The cart accepts a promo code before the shopper signs in.">Guest cart</button><button type="button" aria-pressed="false" data-caption="Members can check their card, points balance, and reward history in the account.">Pearl Card</button>
         </div>
       </div>
       
@@ -709,12 +730,12 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>The promo field is available before sign-in.</figcaption>
+    <figcaption>The cart accepts a promo code before the shopper signs in.</figcaption>
   </figure>
       </section>
     <section class="validation split">
       <h2>What I’d validate next</h2>
-      <p>I’d ask someone to find Mango in a past order and buy only the 40 ml bottle. Before payment, I’d ask them to explain the total and the points they would have left.</p>
+      <p>I’d ask a returning shopper to find Mango in a previous order and add only the 40 ml bottle in the reorder prototype. Then I’d give them a promo code and ask which discount they’d choose and how much they’d pay.</p>
     </section>
     <nav class="pager" aria-label="Case studies">
       <a href="/#more-work"><svg class="icon left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Back to more work</a>
@@ -724,10 +745,11 @@ html:has(dialog[open]) { overflow: hidden; }
 <footer id="contact">
     <div class="wrap">
       <div class="reach">
-        <h2>Let’s talk about your product</h2>
-        <p>I’m open to fully remote Product Designer roles with international teams. If you’re working on a product with a workflow that has become hard to use, I’d like to hear about it.</p>
+        <h2>Hiring a product designer?</h2>
+        <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a class="pill " href="mailto:nchuprikov12@gmail.com" >Send an email<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
@@ -785,7 +807,6 @@ header.addEventListener('focusout', e => {
 });
 
 for (const covers of document.querySelectorAll('.covers')) {
-  const project = covers.closest('.project') || covers;
   const button = covers.querySelector('.cover-toggle');
   const caption = covers.parentElement.querySelector('figcaption[data-alt-caption]');
   const initialCaption = caption?.textContent;
@@ -798,25 +819,38 @@ for (const covers of document.querySelectorAll('.covers')) {
   const toggleCover = () => show(!covers.classList.contains('is-alt'));
 
   // Use the actual pointer on hybrid devices. A tap also fires pointerenter.
-  project.addEventListener('pointerenter', event => {
+  covers.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') show(true);
   });
-  project.addEventListener('pointerleave', event => {
+  covers.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') show(false);
   });
-  const mark = button.querySelector('.cover-mark');
-  mark.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = mark.getBoundingClientRect();
-    show(event.clientX >= rect.left + rect.width/2);
-  });
+  if (covers.closest('.project')) {
+    const showcase = covers.querySelector('.showcase');
+    const visibleScreen = target => {
+      const stage = covers.classList.contains('is-alt') ? showcase.lastElementChild : showcase.firstElementChild;
+      return stage.contains(target?.closest('.desktop, .phone'));
+    };
+    // Mobile browsers may retarget a tap in a narrow gap to the nearest image.
+    // Check the real contact point, then wait for a click so scrolling stays inert.
+    let startedOnScreen = false;
+    showcase.addEventListener('pointerdown', event => {
+      startedOnScreen = visibleScreen(document.elementFromPoint(event.clientX, event.clientY));
+    });
+    showcase.addEventListener('click', event => {
+      if (startedOnScreen && visibleScreen(event.target)) toggleCover();
+    });
+  } else {
+    const mark = button.querySelector('.cover-mark');
+    mark.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = mark.getBoundingClientRect();
+      show(event.clientX >= rect.left + rect.width/2);
+    });
+  }
   button.addEventListener('click', toggleCover);
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') show(false);
-  });
-  project.addEventListener('click', event => {
-    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') toggleCover();
   });
   button.hidden = false;
 }
