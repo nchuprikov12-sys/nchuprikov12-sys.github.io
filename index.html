@@ -305,6 +305,16 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   display: flex; align-items: flex-end; justify-content: center; color: var(--accent);
   -webkit-tap-highlight-color: transparent;
 }
+/* Let the card background, gaps and pagination dots pass through. Keep the
+   first screen under the pointer during a crossfade to a smaller mockup. */
+.project .covers { pointer-events: none; }
+.project .covers:is(:not(.is-alt), :hover) .stage:first-child :is(.desktop, .phone),
+.project .covers.is-alt .stage:last-child :is(.desktop, .phone) {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
 .cover-mark { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
 .cover-mark::before, .cover-mark::after {
   content: ''; width: 7px; height: 7px; border-radius: 5px; background: currentColor; opacity: .32;
@@ -471,8 +481,8 @@ footer { background: #17251e; color: #fff; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pill .icon, .social .icon, .read .icon { transition: transform .16s ease-out; }
-  .project:hover .right { transform: translateX(3px); }
-  .project:hover .upRight, a:hover .upRight { transform: translate(2px,-2px); }
+  .read:hover .right { transform: translateX(3px); }
+  a:hover .upRight { transform: translate(2px,-2px); }
   .pill:hover .down { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -821,7 +831,6 @@ header.addEventListener('focusout', e => {
 });
 
 for (const covers of document.querySelectorAll('.covers')) {
-  const project = covers.closest('.project') || covers;
   const button = covers.querySelector('.cover-toggle');
   const caption = covers.parentElement.querySelector('figcaption[data-alt-caption]');
   const initialCaption = caption?.textContent;
@@ -834,25 +843,38 @@ for (const covers of document.querySelectorAll('.covers')) {
   const toggleCover = () => show(!covers.classList.contains('is-alt'));
 
   // Use the actual pointer on hybrid devices. A tap also fires pointerenter.
-  project.addEventListener('pointerenter', event => {
+  covers.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') show(true);
   });
-  project.addEventListener('pointerleave', event => {
+  covers.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') show(false);
   });
-  const mark = button.querySelector('.cover-mark');
-  mark.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = mark.getBoundingClientRect();
-    show(event.clientX >= rect.left + rect.width/2);
-  });
+  if (covers.closest('.project')) {
+    const showcase = covers.querySelector('.showcase');
+    const visibleScreen = target => {
+      const stage = covers.classList.contains('is-alt') ? showcase.lastElementChild : showcase.firstElementChild;
+      return stage.contains(target?.closest('.desktop, .phone'));
+    };
+    // Mobile browsers may retarget a tap in a narrow gap to the nearest image.
+    // Check the real contact point, then wait for a click so scrolling stays inert.
+    let startedOnScreen = false;
+    showcase.addEventListener('pointerdown', event => {
+      startedOnScreen = visibleScreen(document.elementFromPoint(event.clientX, event.clientY));
+    });
+    showcase.addEventListener('click', event => {
+      if (startedOnScreen && visibleScreen(event.target)) toggleCover();
+    });
+  } else {
+    const mark = button.querySelector('.cover-mark');
+    mark.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = mark.getBoundingClientRect();
+      show(event.clientX >= rect.left + rect.width/2);
+    });
+  }
   button.addEventListener('click', toggleCover);
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') show(false);
-  });
-  project.addEventListener('click', event => {
-    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') toggleCover();
   });
   button.hidden = false;
 }
