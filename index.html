@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nikolai Chuprikov | Product Designer</title>
-  <meta name="description" content="Product designer focused on complex web workflows, from research and prototyping to design systems and implementation. Explore Lichno, 4Stories, and Ad-factory.">
+  <meta name="description" content="Nikolai Chuprikov, Product Designer. Explore digital products from research to launch, with case studies in healthcare, advertising, and B2B e-commerce.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nikolai Chuprikov | Product Designer">
-  <meta property="og:description" content="Product designer focused on complex web workflows, from research and prototyping to design systems and implementation. Explore Lichno, 4Stories, and Ad-factory.">
+  <meta property="og:description" content="Nikolai Chuprikov, Product Designer. Explore digital products from research to launch, with case studies in healthcare, advertising, and B2B e-commerce.">
   
   
   
@@ -258,6 +258,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 }
 .chips li { padding: 6px 12px; border-radius: 24px; max-width: 100%; text-wrap: balance; }
 .context { display: block; margin: -3px; text-wrap: balance; }
+.story .context { margin-right: 0; }
 .context li { display: inline-block; margin: 3px; padding-inline: 9px; vertical-align: middle; background: var(--tag); }
 .context li:last-child { margin-right: 0; }
 .benefit { margin-top: 22px; }
@@ -266,7 +267,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   content: ""; flex: none; width: .62em; height: .31em; border: solid currentColor; border-width: 0 0 1.7px 1.7px;
   transform: translateY(-.09em) rotate(-45deg);
 }
-.story h3 { margin-top: 24px; text-wrap: pretty; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
+.story h3 { margin-top: 24px; text-wrap: balance; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
 .story p { margin-top: 16px; color: #464a48; }
 .read {
   width: fit-content; max-width: 100%; min-height: 52px; margin-top: 32px; padding: 12px 21px;
@@ -376,6 +377,14 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .compact .story p { margin-bottom: 20px; }
 .compact .benefit { margin-top: auto; }
 .compact .read { margin-top: 24px; }
+/* Keep each pair of stories aligned when one status needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 791px) {
+    .compact { display: grid; grid-template-columns: minmax(0,1fr); grid-row: span 2; grid-template-rows: subgrid; }
+    .compact .product { place-self: start center; }
+    .compact .story h3 { max-width: 14em; }
+  }
+}
 .compact .desktop { width: 90%; top: 1.4%; }
 .compact .phone { width: 24%; }
 .compact .vmv-vpn .desktop { top: 6%; }
@@ -413,7 +422,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 footer { background: #17251e; color: #fff; }
 .reach { text-align: center; padding-block: var(--space); }
 .reach h2 { font-size: clamp(2.6rem, 5.8vw, 5.75rem); }
-.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; }
+.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; text-wrap: balance; }
 .reach .primary { color: var(--ink); background: #f5f7f3; }
 .reach .pill:not(.primary) { border-color: #6f7a70; }
 .credit { justify-content: space-between; gap: 15px; padding-block: 22px; border-top: 1px solid #ffffff38; font-size: .91rem; letter-spacing: -.02em; color: #d5dbd7; }
@@ -521,11 +530,11 @@ footer { background: #17251e; color: #fff; }
     <article class="project" data-case="lichno" aria-label="Lichno">
     
     <div class="story">
-      <ul class="chips context" aria-label="Project context"><li>Healthtech</li><li>Therapist matching</li><li>Booking &amp; payments</li><li>Role-based workflows</li></ul>
-      <h3>Making therapy booking work for clients and psychologists</h3>
-      <p>I designed and built the service, from finding an available psychologist to managing appointments. I kept availability, booking, and payment separate so a failed payment could free up a slot without erasing the booking history.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>Full-session availability</li><li>Slots released, history kept</li></ul>
-      <a href="/work/lichno/" class="read" aria-label="Read the Lichno case study"><span>Read the Lichno case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <ul class="chips context" aria-label="Project context"><li>Healthtech</li><li>Therapist matching</li><li>Scheduling &amp; payments</li><li>Multi-role platform</li></ul>
+      <h3>Designing and building an online therapy platform from scratch</h3>
+      <p>I took Lichno from research to a working platform. Clients can find a psychologist available for the full session, whether it’s one hour or two. Psychologists manage their schedules, bookings, and session notes in one place.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>Matching by session length</li><li>Canceled bookings stay visible</li></ul>
+      <a href="/work/lichno/" class="read" aria-label="View case study for Lichno"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     <figure class="product">
     <div class="covers">
@@ -543,16 +552,16 @@ footer { background: #17251e; color: #fff; }
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
   </div>
-    <figcaption><strong>Lichno</strong><span>Built in Bubble · Testing</span></figcaption>
+    <figcaption><strong>Lichno</strong><span>Built in Bubble · In testing</span></figcaption>
   </figure>
   </article><article class="project" data-case="4stories" aria-label="4Stories">
     
     <div class="story">
-      <ul class="chips context" aria-label="Project context"><li>Creator campaigns</li><li>Multi-role workflows</li><li>Proof review</li><li>Payouts</li></ul>
-      <h3>Making receipt review easier to hand off between creators and managers</h3>
-      <p>Sellers, creators, and managers had different jobs in the same campaign. I designed a workflow where managers can send back one receipt and creators can replace it without touching previously approved proof.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>Receipt-only resubmission</li><li>Pending vs. available payouts</li></ul>
-      <a href="/work/4stories/" class="read" aria-label="Read the 4Stories case study"><span>Read the 4Stories case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <ul class="chips context" aria-label="Project context"><li>Barter campaigns</li><li>Bloggers &amp; managers</li><li>Receipt review</li><li>Payouts</li></ul>
+      <h3>Replacing a receipt without restarting the review</h3>
+      <p>I designed the original dashboards and built the MVP’s front end. In my redesign, a manager can flag a missing order number. The blogger can replace the receipt without resubmitting the approved order screenshot.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>Reasons for rejection</li><li>Pending vs. available funds</li></ul>
+      <a href="/work/4stories/" class="read" aria-label="View case study for 4Stories"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     <figure class="product">
     <div class="covers">
@@ -570,16 +579,16 @@ footer { background: #17251e; color: #fff; }
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
   </div>
-    <figcaption><strong>4Stories</strong><span>Portfolio prototype · Sample data</span></figcaption>
+    <figcaption><strong>4Stories</strong><span>MVP paused · Portfolio redesign with sample data</span></figcaption>
   </figure>
   </article><article class="project" data-case="ad-factory" aria-label="Ad-factory">
     
     <div class="story">
-      <ul class="chips context" aria-label="Project context"><li>B2B e-commerce</li><li>Product customization</li><li>Pricing logic</li><li>Purchase approvals</li></ul>
-      <h3>Helping businesses estimate the cost of branded merchandise before ordering</h3>
-      <p>On a team project, I worked on the flow from product selection to logo customization and a cost estimate. Buyers could see what they were configuring before moving toward an order.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>Estimates vs. quote requests</li><li>Shareable approval summary</li></ul>
-      <a href="/work/ad-factory/" class="read" aria-label="Read the Ad-factory case study"><span>Read the Ad-factory case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <ul class="chips context" aria-label="Project context"><li>B2B e-commerce</li><li>Product customization</li><li>Pricing</li><li>Budget approval</li></ul>
+      <h3>What will the whole order cost, including the logo?</h3>
+      <p>I led three designers on the team that launched the store. I later prototyped a cost breakdown for budget approval. Buyers can see how much printing adds and which items still need a supplier quote.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>Unit price and order total</li><li>Estimates vs. supplier quotes</li></ul>
+      <a href="/work/ad-factory/" class="read" aria-label="View case study for Ad-factory"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     <figure class="product">
     <div class="covers">
@@ -597,7 +606,7 @@ footer { background: #17251e; color: #fff; }
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
   </div>
-    <figcaption><strong>Ad-factory</strong><span>Store launched by the team · Pricing flows shown in prototype</span></figcaption>
+    <figcaption><strong>Ad-factory</strong><span>Store launched by the team · Pricing prototype</span></figcaption>
   </figure>
   </article>
     <section id="more-work">
@@ -619,14 +628,14 @@ footer { background: #17251e; color: #fff; }
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
   </div>
-    <figcaption><strong>Mème Parfum</strong><span>Store and account launched · Single-item reorder is a prototype</span></figcaption>
+    <figcaption><strong>Mème Parfum</strong><span>Store and account launched · Single-item reorder prototype</span></figcaption>
   </figure>
     <div class="story">
-      <ul class="chips context" aria-label="Project context"><li>Fragrance e-commerce</li><li>Cart &amp; promotions</li></ul>
-      <h3>Bringing loyalty and checkout into one shopping journey</h3>
-      <p>I redesigned the storefront and customer account, connecting sign-in, the loyalty card, and checkout. Guests could still use a promo code without joining the loyalty program.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>Promo codes before sign-in</li></ul>
-      <a href="/work/meme-parfum/" class="read" aria-label="Read the Mème Parfum case study"><span>Read the Mème Parfum case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <ul class="chips context" aria-label="Project context"><li>Fragrance e-commerce</li><li>Loyalty &amp; checkout</li></ul>
+      <h3>A promo code or a loyalty discount?</h3>
+      <p>I redesigned and built the store and customer account. Guests could use promo codes without signing in. Members could choose between a promo code and their loyalty discount.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>One discount per order</li></ul>
+      <a href="/work/meme-parfum/" class="read" aria-label="View case study for Mème Parfum"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     
   </article><article class="project compact" data-case="global-training" aria-label="Global Training">
@@ -646,14 +655,14 @@ footer { background: #17251e; color: #fff; }
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
   </div>
-    <figcaption><strong>Global Training</strong><span>Built and handed over · Logging refinements shown in prototype</span></figcaption>
+    <figcaption><strong>Global Training</strong><span>Launched and handed over · Logging updates in prototype</span></figcaption>
   </figure>
     <div class="story">
-      <ul class="chips context" aria-label="Project context"><li>Fitness platform</li><li>Personalized programs</li></ul>
-      <h3>Giving athletes and coaches one place to manage a training plan</h3>
-      <p>I designed and built member and coach views, turning the founder’s training method into dated workouts, an editable program, and a shared record of progress.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>Automatic starter plans</li></ul>
-      <a href="/work/global-training/" class="read" aria-label="Read the Global Training case study"><span>Read the Global Training case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <ul class="chips context" aria-label="Project context"><li>Fitness platform</li><li>Personalized plans</li></ul>
+      <h3>Turning a coach’s method into training plans</h3>
+      <p>I designed, built, and launched a platform that generates a starting plan for each member. Coaches can adjust individual workouts and training loads as members progress.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>Planned vs. completed sets</li></ul>
+      <a href="/work/global-training/" class="read" aria-label="View case study for Global Training"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     
   </article><article class="project compact" data-case="keltain" aria-label="KELTÁIN">
@@ -673,14 +682,14 @@ footer { background: #17251e; color: #fff; }
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
   </div>
-    <figcaption><strong>KELTÁIN</strong><span>Store and account launched · Reorder refinements shown in prototype</span></figcaption>
+    <figcaption><strong>KELTÁIN</strong><span>Store and account launched · Reorder prototype</span></figcaption>
   </figure>
     <div class="story">
-      <ul class="chips context" aria-label="Project context"><li>Beauty e-commerce</li><li>Customer account</li></ul>
-      <h3>Making it easier to return to a cosmetics store after a first purchase</h3>
-      <p>I co-designed the storefront and took ownership of the customer account and Tilda implementation, focusing on the path from the first purchase to a return visit.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>Past purchases in the account</li></ul>
-      <a href="/work/keltain/" class="read" aria-label="Read the KELTÁIN case study"><span>Read the KELTÁIN case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <ul class="chips context" aria-label="Project context"><li>Beauty e-commerce</li><li>Customer loyalty</li></ul>
+      <h3>Reordering one item from a past purchase</h3>
+      <p>I co-designed the store and built the customer account with order history and rewards. In my prototype, shoppers can compare prices and reorder just the product they’ve run out of.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>Past and current prices</li></ul>
+      <a href="/work/keltain/" class="read" aria-label="View case study for KELTÁIN"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     
   </article><article class="project compact" data-case="vmv-vpn" aria-label="VmV VPN">
@@ -700,14 +709,14 @@ footer { background: #17251e; color: #fff; }
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
   </div>
-    <figcaption><strong>VmV VPN</strong><span>Design handed to developer · Badges describe prototype refinements</span></figcaption>
+    <figcaption><strong>VmV VPN</strong><span>Design handed off · Device and payment flows prototyped</span></figcaption>
   </figure>
     <div class="story">
       <ul class="chips context" aria-label="Project context"><li>VPN subscription</li><li>Device management</li></ul>
-      <h3>Making subscriptions and connected devices easier to manage</h3>
-      <p>I prototyped an account where customers can see their devices and tell the difference between a pending payment and a bank rejection. The design was handed to the client’s developer.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>Disconnect one device</li></ul>
-      <a href="/work/vmv-vpn/" class="read" aria-label="Read the VmV VPN case study"><span>Read the VmV VPN case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <h3>Removing a device without canceling a VPN plan</h3>
+      <p>I designed the VPN account and handed it off to the client’s developer. In a later prototype, customers can disconnect an old laptop while keeping their phone and tablet connected.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>Pending vs. declined payments</li></ul>
+      <a href="/work/vmv-vpn/" class="read" aria-label="View case study for VmV VPN"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     
   </article><article class="project compact" data-case="physical-life" aria-label="Physical Life">
@@ -731,10 +740,10 @@ footer { background: #17251e; color: #fff; }
   </figure>
     <div class="story">
       <ul class="chips context" aria-label="Project context"><li>Nutrition tracking</li><li>Mobile UX</li></ul>
-      <h3>Letting people check portions before saving food to a diary</h3>
-      <p>I audited the add-food flow and prototyped a way to adjust a portion and see the updated nutrition values before saving. This was a hiring exercise, not a released feature.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>Edit portions before saving</li></ul>
-      <a href="/work/physical-life/" class="read" aria-label="Read the Physical Life case study"><span>Read the Physical Life case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <h3>The same breakfast, half the oatmeal</h3>
+      <p>I compared four food diary apps and designed a mobile prototype. People can reuse yesterday’s breakfast, adjust one portion, and check the updated nutrition totals before saving.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>Retry without losing edits</li></ul>
+      <a href="/work/physical-life/" class="read" aria-label="View case study for Physical Life"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     
   </article><article class="project compact" data-case="igms" aria-label="iGMS">
@@ -758,10 +767,10 @@ footer { background: #17251e; color: #fff; }
   </figure>
     <div class="story">
       <ul class="chips context" aria-label="Project context"><li>Hospitality SaaS</li><li>Shared inbox</li></ul>
-      <h3>Designing a guest inbox for hosts who manage multiple properties</h3>
-      <p>I explored how a host and their assistants could see which property a conversation belongs to and decide which guest needs a reply first. This was a hiring exercise.</p>
-      <ul class="chips benefit" aria-label="Design outcomes"><li>One owner per handoff</li></ul>
-      <a href="/work/igms/" class="read" aria-label="Read the iGMS case study"><span>Read the iGMS case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      <h3>Who follows up with the guest after a shift change?</h3>
+      <p>I designed a mobile inbox for hosts managing multiple rentals. Each request has one owner, and a private note tells the next teammate what still needs attention.</p>
+      <ul class="chips benefit" aria-label="Design outcomes"><li>Booking details in each chat</li></ul>
+      <a href="/work/igms/" class="read" aria-label="View case study for iGMS"><span>View case study</span> <svg class="icon right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
     </div>
     
   </article></div>
@@ -770,10 +779,11 @@ footer { background: #17251e; color: #fff; }
 <footer id="contact">
     <div class="wrap">
       <div class="reach">
-        <h2>Let’s talk about your product</h2>
-        <p>I’m open to fully remote Product Designer roles with international teams. If you’re working on a product with a workflow that has become hard to use, I’d like to hear about it.</p>
+        <h2>Hiring a product designer?</h2>
+        <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a class="pill " href="mailto:nchuprikov12@gmail.com" >Send an email<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
