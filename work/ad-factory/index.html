@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Ad-factory Case Study | Nikolai Chuprikov</title>
-  <meta name="description" content="On a team project, I worked on the flow from product selection to logo customization and a cost estimate. Buyers could see what they were configuring before moving toward an order.">
+  <meta name="description" content="I led three designers on Ad-factory’s B2B store and later prototyped how buyers could estimate printing costs and share a budget for approval.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Ad-factory Case Study | Nikolai Chuprikov">
-  <meta property="og:description" content="On a team project, I worked on the flow from product selection to logo customization and a cost estimate. Buyers could see what they were configuring before moving toward an order.">
+  <meta property="og:description" content="I led three designers on Ad-factory’s B2B store and later prototyped how buyers could estimate printing costs and share a budget for approval.">
   
   
   
@@ -258,6 +258,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 }
 .chips li { padding: 6px 12px; border-radius: 24px; max-width: 100%; text-wrap: balance; }
 .context { display: block; margin: -3px; text-wrap: balance; }
+.story .context { margin-right: 0; }
 .context li { display: inline-block; margin: 3px; padding-inline: 9px; vertical-align: middle; background: var(--tag); }
 .context li:last-child { margin-right: 0; }
 .benefit { margin-top: 22px; }
@@ -266,7 +267,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   content: ""; flex: none; width: .62em; height: .31em; border: solid currentColor; border-width: 0 0 1.7px 1.7px;
   transform: translateY(-.09em) rotate(-45deg);
 }
-.story h3 { margin-top: 24px; text-wrap: pretty; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
+.story h3 { margin-top: 24px; text-wrap: balance; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
 .story p { margin-top: 16px; color: #464a48; }
 .read {
   width: fit-content; max-width: 100%; min-height: 52px; margin-top: 32px; padding: 12px 21px;
@@ -303,6 +304,16 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .cover-toggle {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px;
   display: flex; align-items: flex-end; justify-content: center; color: var(--accent);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Let the card background, gaps and pagination dots pass through. Keep the
+   first screen under the pointer during a crossfade to a smaller mockup. */
+.project .covers { pointer-events: none; }
+.project .covers:is(:not(.is-alt), :hover) .stage:first-child :is(.desktop, .phone),
+.project .covers.is-alt .stage:last-child :is(.desktop, .phone) {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .cover-mark { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
@@ -366,6 +377,14 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .compact .story p { margin-bottom: 20px; }
 .compact .benefit { margin-top: auto; }
 .compact .read { margin-top: 24px; }
+/* Keep each pair of stories aligned when one status needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 791px) {
+    .compact { display: grid; grid-template-columns: minmax(0,1fr); grid-row: span 2; grid-template-rows: subgrid; }
+    .compact .product { place-self: start center; }
+    .compact .story h3 { max-width: 14em; }
+  }
+}
 .compact .desktop { width: 90%; top: 1.4%; }
 .compact .phone { width: 24%; }
 .compact .vmv-vpn .desktop { top: 6%; }
@@ -403,7 +422,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 footer { background: #17251e; color: #fff; }
 .reach { text-align: center; padding-block: var(--space); }
 .reach h2 { font-size: clamp(2.6rem, 5.8vw, 5.75rem); }
-.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; }
+.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; text-wrap: balance; }
 .reach .primary { color: var(--ink); background: #f5f7f3; }
 .reach .pill:not(.primary) { border-color: #6f7a70; }
 .credit { justify-content: space-between; gap: 15px; padding-block: 22px; border-top: 1px solid #ffffff38; font-size: .91rem; letter-spacing: -.02em; color: #d5dbd7; }
@@ -471,8 +490,8 @@ footer { background: #17251e; color: #fff; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pill .icon, .social .icon, .read .icon { transition: transform .16s ease-out; }
-  .project:hover .right { transform: translateX(3px); }
-  .project:hover .upRight, a:hover .upRight { transform: translate(2px,-2px); }
+  .read:hover .right { transform: translateX(3px); }
+  a:hover .upRight { transform: translate(2px,-2px); }
   .pill:hover .down { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -481,12 +500,13 @@ footer { background: #17251e; color: #fff; }
 
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-.crumb span:first-of-type { color: #888d87; }
+.crumb span:first-of-type { color: #6f756f; }
 .lead { padding-block: clamp(32px,4.2vw,64px) clamp(40px,4.7vw,74px); text-align: center; }
 .eyebrow, .num { color: var(--green); font-size: 1.04rem; font-weight: 580; letter-spacing: -.02em; }
 .lead .context { margin-top: 13px; }
 .lead h1 { margin: 22px auto 24px; font-size: clamp(2.55rem,5.15vw,4.9rem); line-height: 1.07; letter-spacing: -.046em; max-width: 15.6em; }
-.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); }
+.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); text-wrap: balance; }
+.case time { white-space: nowrap; }
 .cover .showcase { aspect-ratio: 2.03; }
 .cover .stage { width: 62%; margin: auto; }
 .cover .desktop { width: 93%; left: -1%; top: 13%; }
@@ -507,7 +527,7 @@ footer { background: #17251e; color: #fff; }
 .case .cover figcaption[data-alt-caption] { margin-top: 8px; }
 .case figcaption { margin-top: 16px; color: var(--text); font-size: .97rem; letter-spacing: -.012em; text-align: center; line-height: 1.48; text-wrap: pretty; }
 .split { display: grid; grid-template-columns: 40fr 53fr; gap: 7%; }
-.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: pretty; }
+.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
 .case .split p { font-size: clamp(1.05rem,1.42vw,1.29rem); line-height: 1.55; }
 .summary, .validation, .decision { margin-block: var(--space); }
 .results { margin-top: clamp(40px,5vw,72px); }
@@ -620,7 +640,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .outcomes { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 45px; }
   .outcomes .icon { display: block; position: absolute; top: -32px; left: calc(50% - .58em); color: var(--text); }
   .pager { font-size: .88rem; gap: 12px; padding-block: 22px; }
-  .pager a { gap: 6px; }
+  .pager a { gap: 6px; text-wrap: balance; }
+  .pager a:last-child { text-align: right; }
   .canvas { width: 95vw; }
 }
 </style></head>
@@ -636,10 +657,10 @@ html:has(dialog[open]) { overflow: hidden; }
 <main id="main" tabindex="-1"><article class="case wrap study" data-case="ad-factory">
     <nav aria-label="Breadcrumb" class="crumb"><a href="/#work">Work</a><span>/</span><span aria-current="page">Ad-factory</span></nav>
     <header class="lead">
-      <div class="eyebrow">Ad-factory</div>
-      <ul class="chips context" aria-label="Project context"><li>B2B e-commerce</li><li>Product customization</li><li>Pricing logic</li><li>Purchase approvals</li></ul>
-      <h1>Helping businesses estimate the cost of branded merchandise before ordering</h1>
-      <p>On a team project, I worked on the flow from product selection to logo customization and a cost estimate. Buyers could see what they were configuring before moving toward an order.</p>
+      <div class="eyebrow">Ad-factory · Branded merchandise</div>
+      <ul class="chips context" aria-label="Project context"><li>B2B e-commerce</li><li>Logo customization</li><li>Pricing</li><li>Budget approval</li></ul>
+      <h1>How ten $12 notebooks become a $170 order</h1>
+      <p>A buyer knows the price of one notebook. Their manager needs a budget for ten, including the logo. I led three designers on the store project and later prototyped a way to show how the costs add up.</p>
     </header>
     <figure class="cover"><div class="covers">
     <div class="showcase ad-factory" aria-hidden="true">
@@ -655,22 +676,22 @@ html:has(dialog[open]) { overflow: hidden; }
     <button class="cover-toggle" type="button" aria-label="Alternate Ad-factory cover" aria-pressed="false" hidden>
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
-  </div><figcaption data-alt-caption="A catalog item leads into a quantity and customization estimate.">Choosing a logo treatment and checking the artwork on a phone.</figcaption></figure>
+  </div><figcaption data-alt-caption="The product selection carries through to an estimate for the chosen quantity and customization.">The buyer chooses how to apply a logo and checks the artwork on a phone.</figcaption></figure>
     <section class="summary">
-      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I led three designers, joined the research, mapped the buyer journey and worked on interfaces and the UI kit.</dd><dt>Users</dt><dd>People ordering branded gifts for their company and managers approving the budget.</dd><dt>Scope</dt><dd>Our team launched the store. I later extended the pricing, mobile and approval flows for this portfolio.</dd></dl></div>
-      <div class="results split"><div><h3>Design outcomes</h3><p>Store launched by the team · Pricing flows shown in prototype</p></div>
-        <ul><li>In my pricing prototype, the buyer can distinguish the base product price, a calculated print estimate and a customization that still needs a supplier quote.</li><li>I put the quantity, unit price, total and open costs into a summary a buyer can share with the person approving the purchase.</li></ul>
+      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I led three designers, took part in research, mapped the buyer journey, and worked on the interfaces and UI kit.</dd><dt>Users</dt><dd>People ordering branded merchandise for their company and managers approving the budget.</dd><dt>Scope</dt><dd>Our team launched the store. I later explored pricing, mobile artwork review, and purchase approval in a portfolio prototype.</dd></dl></div>
+      <div class="results split"><div><h3>What the pricing prototype shows</h3><p>Store launched by the team · Pricing prototype</p></div>
+        <ul><li>I separated the product subtotal from the cost of printing so buyers can see how much the logo adds.</li><li>I designed a summary that shows the unit price, batch total, and any costs the supplier still needs to quote.</li></ul>
       </div>
     </section>
-    <section class="challenge split"><h2>The design challenge</h2><p>A product page can tell a marketer what one notebook costs. To get a purchase approved, she needs a quote for the whole batch, including the logo, and a way to show her manager how the total was calculated.</p></section>
+    <section class="challenge split"><h2>What can a manager approve?</h2><p>The person placing the order knows the artwork, quantity, and printing method. Their manager may see only a total. If embroidery still needs a supplier quote, a subtotal for the garments alone could look like the full cost. The estimate has to make that gap visible.</p></section>
     
       <section class="decision">
-        <div class="split"><h2><span class="num">01</span>Put the estimate beside the product</h2><p>Ten notebooks at $12 each cost $120. A $50 print run brings the total to $170. I kept the product and printing costs separate so the buyer could see how a quantity change would affect the estimate before contacting a supplier.</p></div>
+        <div class="split"><h2><span class="num">01</span>Show the cost of adding a logo</h2><p>In the prototype, ten notebooks at $12 each cost $120. Printing adds $50, bringing the estimate to $170, or $17 per branded notebook. I kept the breakdown beside the artwork so buyers could check the price as they configured the order.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Put the estimate beside the product">
-          <button type="button" aria-pressed="true" data-caption="The storefront lists the base price of each product.">Catalog</button><button type="button" aria-pressed="false" data-caption="The buyer can check ten notebooks and the additional print charge together.">Quantity</button><button type="button" aria-pressed="false" data-caption="The branding step keeps the order estimate visible beside the artwork.">Branding</button>
+        <div class="choices" role="group" aria-label="Show the cost of adding a logo">
+          <button type="button" aria-pressed="true" data-caption="The catalog shows the base price before customization.">Catalog</button><button type="button" aria-pressed="false" data-caption="The estimate lists ten notebooks and the additional printing charge.">Quantity</button><button type="button" aria-pressed="false" data-caption="The buyer can review the artwork and its cost together.">Branding</button>
         </div>
       </div>
       
@@ -690,16 +711,16 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>The storefront lists the base price of each product.</figcaption>
+    <figcaption>The catalog shows the base price before customization.</figcaption>
   </figure>
       </section>
       <section class="decision">
-        <div class="split"><h2><span class="num">02</span>Give the approver a usable total</h2><p>The person checking the logo needs editing tools. The person approving the order needs quantity, unit cost and total. I put those details into a short report. For embroidery that requires a supplier quote, the buyer can request a price without mistaking the garment subtotal for a complete estimate.</p></div>
+        <div class="split"><h2><span class="num">02</span>Tell the approver what’s still missing</h2><p>I kept the logo preview and editing tools with the buyer. For the manager, I designed a shareable summary with quantity, unit price, and total. If the buyer chooses embroidery, the summary keeps the garment cost visible and flags the missing quote.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Give the approver a usable total">
-          <button type="button" aria-pressed="true" data-caption="The buyer can inspect the uploaded logo on a phone.">Artwork</button><button type="button" aria-pressed="false" data-caption="The approval report gives the branded unit price and the batch subtotal.">Approval</button><button type="button" aria-pressed="false" data-caption="Embroidery requires a supplier quote. The order still shows the known garment cost.">Quote</button>
+        <div class="choices" role="group" aria-label="Tell the approver what’s still missing">
+          <button type="button" aria-pressed="true" data-caption="The buyer can inspect the uploaded logo on a phone.">Artwork</button><button type="button" aria-pressed="false" data-caption="The manager sees the price per branded item and the batch subtotal.">Approval</button><button type="button" aria-pressed="false" data-caption="The garment cost is known. The supplier still needs to quote embroidery.">Quote</button>
         </div>
       </div>
       
@@ -724,7 +745,7 @@ html:has(dialog[open]) { overflow: hidden; }
       </section>
     <section class="validation split">
       <h2>What I’d validate next</h2>
-      <p>I’d ask a buyer to send two estimates for the same order, one printed and one embroidered. I’d check whether they can explain which costs are final and which still need confirmation.</p>
+      <p>I’d give a buyer and a manager two orders, one with printing and one with embroidery. I’d ask each of them to name the amount they could approve today and identify any costs still waiting on the supplier.</p>
     </section>
     <nav class="pager" aria-label="Case studies">
       <a href="/#work"><svg class="icon left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Back to selected work</a>
@@ -734,10 +755,11 @@ html:has(dialog[open]) { overflow: hidden; }
 <footer id="contact">
     <div class="wrap">
       <div class="reach">
-        <h2>Let’s talk about your product</h2>
-        <p>I’m open to fully remote Product Designer roles with international teams. If you’re working on a product with a workflow that has become hard to use, I’d like to hear about it.</p>
+        <h2>Hiring a product designer?</h2>
+        <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a class="pill " href="mailto:nchuprikov12@gmail.com" >Send an email<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
@@ -795,7 +817,6 @@ header.addEventListener('focusout', e => {
 });
 
 for (const covers of document.querySelectorAll('.covers')) {
-  const project = covers.closest('.project') || covers;
   const button = covers.querySelector('.cover-toggle');
   const caption = covers.parentElement.querySelector('figcaption[data-alt-caption]');
   const initialCaption = caption?.textContent;
@@ -808,25 +829,38 @@ for (const covers of document.querySelectorAll('.covers')) {
   const toggleCover = () => show(!covers.classList.contains('is-alt'));
 
   // Use the actual pointer on hybrid devices. A tap also fires pointerenter.
-  project.addEventListener('pointerenter', event => {
+  covers.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') show(true);
   });
-  project.addEventListener('pointerleave', event => {
+  covers.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') show(false);
   });
-  const mark = button.querySelector('.cover-mark');
-  mark.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = mark.getBoundingClientRect();
-    show(event.clientX >= rect.left + rect.width/2);
-  });
+  if (covers.closest('.project')) {
+    const showcase = covers.querySelector('.showcase');
+    const visibleScreen = target => {
+      const stage = covers.classList.contains('is-alt') ? showcase.lastElementChild : showcase.firstElementChild;
+      return stage.contains(target?.closest('.desktop, .phone'));
+    };
+    // Mobile browsers may retarget a tap in a narrow gap to the nearest image.
+    // Check the real contact point, then wait for a click so scrolling stays inert.
+    let startedOnScreen = false;
+    showcase.addEventListener('pointerdown', event => {
+      startedOnScreen = visibleScreen(document.elementFromPoint(event.clientX, event.clientY));
+    });
+    showcase.addEventListener('click', event => {
+      if (startedOnScreen && visibleScreen(event.target)) toggleCover();
+    });
+  } else {
+    const mark = button.querySelector('.cover-mark');
+    mark.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = mark.getBoundingClientRect();
+      show(event.clientX >= rect.left + rect.width/2);
+    });
+  }
   button.addEventListener('click', toggleCover);
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') show(false);
-  });
-  project.addEventListener('click', event => {
-    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') toggleCover();
   });
   button.hidden = false;
 }
