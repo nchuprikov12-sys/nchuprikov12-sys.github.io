@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>VmV VPN Case Study | Nikolai Chuprikov</title>
-  <meta name="description" content="I prototyped an account where customers can see their devices and tell the difference between a pending payment and a bank rejection. The design was handed to the client’s developer.">
+  <meta name="description" content="I designed the VmV VPN account and prototyped how subscribers could disconnect one device or check a pending payment before trying again.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="VmV VPN Case Study | Nikolai Chuprikov">
-  <meta property="og:description" content="I prototyped an account where customers can see their devices and tell the difference between a pending payment and a bank rejection. The design was handed to the client’s developer.">
+  <meta property="og:description" content="I designed the VmV VPN account and prototyped how subscribers could disconnect one device or check a pending payment before trying again.">
   
   
   
@@ -258,6 +258,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 }
 .chips li { padding: 6px 12px; border-radius: 24px; max-width: 100%; text-wrap: balance; }
 .context { display: block; margin: -3px; text-wrap: balance; }
+.story .context { margin-right: 0; }
 .context li { display: inline-block; margin: 3px; padding-inline: 9px; vertical-align: middle; background: var(--tag); }
 .context li:last-child { margin-right: 0; }
 .benefit { margin-top: 22px; }
@@ -266,7 +267,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   content: ""; flex: none; width: .62em; height: .31em; border: solid currentColor; border-width: 0 0 1.7px 1.7px;
   transform: translateY(-.09em) rotate(-45deg);
 }
-.story h3 { margin-top: 24px; text-wrap: pretty; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
+.story h3 { margin-top: 24px; text-wrap: balance; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
 .story p { margin-top: 16px; color: #464a48; }
 .read {
   width: fit-content; max-width: 100%; min-height: 52px; margin-top: 32px; padding: 12px 21px;
@@ -303,6 +304,16 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .cover-toggle {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px;
   display: flex; align-items: flex-end; justify-content: center; color: var(--accent);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Let the card background, gaps and pagination dots pass through. Keep the
+   first screen under the pointer during a crossfade to a smaller mockup. */
+.project .covers { pointer-events: none; }
+.project .covers:is(:not(.is-alt), :hover) .stage:first-child :is(.desktop, .phone),
+.project .covers.is-alt .stage:last-child :is(.desktop, .phone) {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .cover-mark { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
@@ -366,6 +377,14 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .compact .story p { margin-bottom: 20px; }
 .compact .benefit { margin-top: auto; }
 .compact .read { margin-top: 24px; }
+/* Keep each pair of stories aligned when one status needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 791px) {
+    .compact { display: grid; grid-template-columns: minmax(0,1fr); grid-row: span 2; grid-template-rows: subgrid; }
+    .compact .product { place-self: start center; }
+    .compact .story h3 { max-width: 14em; }
+  }
+}
 .compact .desktop { width: 90%; top: 1.4%; }
 .compact .phone { width: 24%; }
 .compact .vmv-vpn .desktop { top: 6%; }
@@ -403,7 +422,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 footer { background: #17251e; color: #fff; }
 .reach { text-align: center; padding-block: var(--space); }
 .reach h2 { font-size: clamp(2.6rem, 5.8vw, 5.75rem); }
-.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; }
+.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; text-wrap: balance; }
 .reach .primary { color: var(--ink); background: #f5f7f3; }
 .reach .pill:not(.primary) { border-color: #6f7a70; }
 .credit { justify-content: space-between; gap: 15px; padding-block: 22px; border-top: 1px solid #ffffff38; font-size: .91rem; letter-spacing: -.02em; color: #d5dbd7; }
@@ -471,8 +490,8 @@ footer { background: #17251e; color: #fff; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pill .icon, .social .icon, .read .icon { transition: transform .16s ease-out; }
-  .project:hover .right { transform: translateX(3px); }
-  .project:hover .upRight, a:hover .upRight { transform: translate(2px,-2px); }
+  .read:hover .right { transform: translateX(3px); }
+  a:hover .upRight { transform: translate(2px,-2px); }
   .pill:hover .down { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -481,12 +500,13 @@ footer { background: #17251e; color: #fff; }
 
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-.crumb span:first-of-type { color: #888d87; }
+.crumb span:first-of-type { color: #6f756f; }
 .lead { padding-block: clamp(32px,4.2vw,64px) clamp(40px,4.7vw,74px); text-align: center; }
 .eyebrow, .num { color: var(--green); font-size: 1.04rem; font-weight: 580; letter-spacing: -.02em; }
 .lead .context { margin-top: 13px; }
 .lead h1 { margin: 22px auto 24px; font-size: clamp(2.55rem,5.15vw,4.9rem); line-height: 1.07; letter-spacing: -.046em; max-width: 15.6em; }
-.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); }
+.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); text-wrap: balance; }
+.case time { white-space: nowrap; }
 .cover .showcase { aspect-ratio: 2.03; }
 .cover .stage { width: 62%; margin: auto; }
 .cover .desktop { width: 93%; left: -1%; top: 13%; }
@@ -507,7 +527,7 @@ footer { background: #17251e; color: #fff; }
 .case .cover figcaption[data-alt-caption] { margin-top: 8px; }
 .case figcaption { margin-top: 16px; color: var(--text); font-size: .97rem; letter-spacing: -.012em; text-align: center; line-height: 1.48; text-wrap: pretty; }
 .split { display: grid; grid-template-columns: 40fr 53fr; gap: 7%; }
-.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: pretty; }
+.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
 .case .split p { font-size: clamp(1.05rem,1.42vw,1.29rem); line-height: 1.55; }
 .summary, .validation, .decision { margin-block: var(--space); }
 .results { margin-top: clamp(40px,5vw,72px); }
@@ -620,7 +640,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .outcomes { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 45px; }
   .outcomes .icon { display: block; position: absolute; top: -32px; left: calc(50% - .58em); color: var(--text); }
   .pager { font-size: .88rem; gap: 12px; padding-block: 22px; }
-  .pager a { gap: 6px; }
+  .pager a { gap: 6px; text-wrap: balance; }
+  .pager a:last-child { text-align: right; }
   .canvas { width: 95vw; }
 }
 </style></head>
@@ -636,10 +657,10 @@ html:has(dialog[open]) { overflow: hidden; }
 <main id="main" tabindex="-1"><article class="case wrap study" data-case="vmv-vpn">
     <nav aria-label="Breadcrumb" class="crumb"><a href="/#more-work">More work</a><span>/</span><span aria-current="page">VmV VPN</span></nav>
     <header class="lead">
-      <div class="eyebrow">VmV VPN</div>
-      <ul class="chips context" aria-label="Project context"><li>VPN subscription</li><li>Device management</li><li>Payment states</li><li>Account UX</li></ul>
-      <h1>Making subscriptions and connected devices easier to manage</h1>
-      <p>I prototyped an account where customers can see their devices and tell the difference between a pending payment and a bank rejection. The design was handed to the client’s developer.</p>
+      <div class="eyebrow">VmV VPN · Subscriber account</div>
+      <ul class="chips context" aria-label="Project context"><li>VPN subscription</li><li>Device access</li><li>Renewals</li><li>Payment status</li></ul>
+      <h1>If I disconnect my laptop, what happens to my phone?</h1>
+      <p>A customer sells a laptop and wants to replace it. Their phone and tablet still need VPN access. I designed the subscriber account and later prototyped a confirmation that shows exactly which device will lose access.</p>
     </header>
     <figure class="cover"><div class="covers">
     <div class="showcase vmv-vpn" aria-hidden="true">
@@ -655,22 +676,22 @@ html:has(dialog[open]) { overflow: hidden; }
     <button class="cover-toggle" type="button" aria-label="Alternate VmV VPN cover" aria-pressed="false" hidden>
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
-  </div><figcaption data-alt-caption="Subscription details on desktop and a rejected payment on mobile.">The device list and a confirmation for disconnecting a specific laptop.</figcaption></figure>
+  </div><figcaption data-alt-caption="The subscription overview on desktop and a declined payment on mobile.">The device list leads to a confirmation that names the laptop being disconnected.</figcaption></figure>
     <section class="summary">
-      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I mapped sign-in, subscriptions and device management, then designed the responsive account, landing pages and UI kit.</dd><dt>Users</dt><dd>Subscription holders connecting a new device, renewing access or replacing an old computer.</dd><dt>Scope</dt><dd>I handed the designs to the client’s developer. Device limits, confirmation steps and unresolved payments are later prototype refinements.</dd></dl></div>
-      <div class="results split"><div><h3>Design outcomes</h3><p>Design handed to developer · Badges describe prototype refinements</p></div>
-        <ul><li>I placed device removal beside the individual device and kept subscription cancellation in a separate panel, with its consequences visible before confirmation.</li><li>I designed separate responses for a payment that is still pending and one the bank has rejected. The pending state prompts the customer to check status rather than pay again.</li></ul>
+      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I mapped sign-in, subscriptions, and device management. I designed the responsive account, landing pages, and UI kit.</dd><dt>Users</dt><dd>Subscribers connecting a new device, replacing an old one, or renewing access.</dd><dt>Scope</dt><dd>I handed the designs to the client’s developer. Device limits, confirmation steps, and pending payments were later explorations in the prototype.</dd></dl></div>
+      <div class="results split"><div><h3>What I explored after handoff</h3><p>Design handed off · Device and payment flows prototyped</p></div>
+        <ul><li>I put the disconnect action on each device and gave subscription cancellation its own confirmation.</li><li>If the bank hasn’t responded, customers can check the payment status. If the bank declines the payment, they can try a different bank or get help.</li></ul>
       </div>
     </section>
-    <section class="challenge split"><h2>The design challenge</h2><p>A customer has sold a laptop and used all three places on the plan. Removing one device should leave the phone and tablet connected. Canceling the entire subscription would cut off access for both.</p></section>
+    <section class="challenge split"><h2>Two actions with different consequences</h2><p>The example plan in the prototype has room for three devices. A laptop, a phone, and a tablet fill it. Removing the laptop frees one place. Canceling the subscription blocks access to both the account and the VPN app. The two actions needed distinct locations and explanations.</p></section>
     
       <section class="decision">
-        <div class="split"><h2><span class="num">01</span>Name the device before disconnecting it</h2><p>I placed the removal action beside the device it affects. The confirmation repeats the laptop model and explains the effect on its session. Plan cancellation has its own location and confirmation step.</p></div>
+        <div class="split"><h2><span class="num">01</span>Show exactly which device will lose access</h2><p>I placed the action beside the laptop and repeated its model in the confirmation. The customer can check the name and keep the device connected if they picked the wrong one. The separate cancellation panel explains what happens to the whole subscription.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Name the device before disconnecting it">
-          <button type="button" aria-pressed="true" data-caption="The device list keeps the disconnect action with each device.">Devices</button><button type="button" aria-pressed="false" data-caption="The confirmation names the laptop and offers a way to keep it connected.">Confirmation</button>
+        <div class="choices" role="group" aria-label="Show exactly which device will lose access">
+          <button type="button" aria-pressed="true" data-caption="Each device has its own disconnect action.">Devices</button><button type="button" aria-pressed="false" data-caption="The confirmation names the laptop and offers a way to keep it connected.">Confirmation</button>
         </div>
       </div>
       
@@ -685,16 +706,16 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>The device list keeps the disconnect action with each device.</figcaption>
+    <figcaption>Each device has its own disconnect action.</figcaption>
   </figure>
       </section>
       <section class="decision">
-        <div class="split"><h2><span class="num">02</span>Make it clear when to pay again</h2><p>A payment can be waiting for a bank response or already declined. I designed a status check for the first case so the customer can avoid a duplicate attempt. For a decline, they can choose a different bank or ask for help.</p></div>
+        <div class="split"><h2><span class="num">02</span>Offer the right next step for each payment state</h2><p>A customer renewing access may still be waiting for the bank. Offering another payment immediately could prompt a second attempt. I designed a status check for pending payments. After a bank decline, the account offers a different bank or a way to get help.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Make it clear when to pay again">
-          <button type="button" aria-pressed="true" data-caption="The account keeps device usage and the active subscription in separate panels.">Subscription</button><button type="button" aria-pressed="false" data-caption="After rejection, the customer can choose another bank or request help.">Declined</button>
+        <div class="choices" role="group" aria-label="Offer the right next step for each payment state">
+          <button type="button" aria-pressed="true" data-caption="The account shows subscription details and connected devices in separate panels.">Subscription</button><button type="button" aria-pressed="false" data-caption="After the bank declines the payment, the customer can choose another bank or ask for help.">Declined</button>
         </div>
       </div>
       
@@ -709,12 +730,12 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>The account keeps device usage and the active subscription in separate panels.</figcaption>
+    <figcaption>The account shows subscription details and connected devices in separate panels.</figcaption>
   </figure>
       </section>
     <section class="validation split">
       <h2>What I’d validate next</h2>
-      <p>I’d ask a customer to replace a full-plan laptop and verify that the other devices still work. Then I’d show a pending payment and ask what they would do next.</p>
+      <p>I’d ask someone to replace a laptop and tell me which devices would still work. Then I’d show a pending renewal and a declined one. I’d watch for a second payment attempt while the first was still pending.</p>
     </section>
     <nav class="pager" aria-label="Case studies">
       <a href="/#more-work"><svg class="icon left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Back to more work</a>
@@ -724,10 +745,11 @@ html:has(dialog[open]) { overflow: hidden; }
 <footer id="contact">
     <div class="wrap">
       <div class="reach">
-        <h2>Let’s talk about your product</h2>
-        <p>I’m open to fully remote Product Designer roles with international teams. If you’re working on a product with a workflow that has become hard to use, I’d like to hear about it.</p>
+        <h2>Hiring a product designer?</h2>
+        <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a class="pill " href="mailto:nchuprikov12@gmail.com" >Send an email<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
@@ -785,7 +807,6 @@ header.addEventListener('focusout', e => {
 });
 
 for (const covers of document.querySelectorAll('.covers')) {
-  const project = covers.closest('.project') || covers;
   const button = covers.querySelector('.cover-toggle');
   const caption = covers.parentElement.querySelector('figcaption[data-alt-caption]');
   const initialCaption = caption?.textContent;
@@ -798,25 +819,38 @@ for (const covers of document.querySelectorAll('.covers')) {
   const toggleCover = () => show(!covers.classList.contains('is-alt'));
 
   // Use the actual pointer on hybrid devices. A tap also fires pointerenter.
-  project.addEventListener('pointerenter', event => {
+  covers.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') show(true);
   });
-  project.addEventListener('pointerleave', event => {
+  covers.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') show(false);
   });
-  const mark = button.querySelector('.cover-mark');
-  mark.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = mark.getBoundingClientRect();
-    show(event.clientX >= rect.left + rect.width/2);
-  });
+  if (covers.closest('.project')) {
+    const showcase = covers.querySelector('.showcase');
+    const visibleScreen = target => {
+      const stage = covers.classList.contains('is-alt') ? showcase.lastElementChild : showcase.firstElementChild;
+      return stage.contains(target?.closest('.desktop, .phone'));
+    };
+    // Mobile browsers may retarget a tap in a narrow gap to the nearest image.
+    // Check the real contact point, then wait for a click so scrolling stays inert.
+    let startedOnScreen = false;
+    showcase.addEventListener('pointerdown', event => {
+      startedOnScreen = visibleScreen(document.elementFromPoint(event.clientX, event.clientY));
+    });
+    showcase.addEventListener('click', event => {
+      if (startedOnScreen && visibleScreen(event.target)) toggleCover();
+    });
+  } else {
+    const mark = button.querySelector('.cover-mark');
+    mark.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = mark.getBoundingClientRect();
+      show(event.clientX >= rect.left + rect.width/2);
+    });
+  }
   button.addEventListener('click', toggleCover);
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') show(false);
-  });
-  project.addEventListener('click', event => {
-    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') toggleCover();
   });
   button.hidden = false;
 }
