@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KELTÁIN Case Study | Nikolai Chuprikov</title>
-  <meta name="description" content="I co-designed the storefront and took ownership of the customer account and Tilda implementation, focusing on the path from the first purchase to a return visit.">
+  <meta name="description" content="How I designed KELTÁIN’s customer account and loyalty program, then prototyped reordering a single product from a previous purchase.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="KELTÁIN Case Study | Nikolai Chuprikov">
-  <meta property="og:description" content="I co-designed the storefront and took ownership of the customer account and Tilda implementation, focusing on the path from the first purchase to a return visit.">
+  <meta property="og:description" content="How I designed KELTÁIN’s customer account and loyalty program, then prototyped reordering a single product from a previous purchase.">
   
   
   
@@ -258,6 +258,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 }
 .chips li { padding: 6px 12px; border-radius: 24px; max-width: 100%; text-wrap: balance; }
 .context { display: block; margin: -3px; text-wrap: balance; }
+.story .context { margin-right: 0; }
 .context li { display: inline-block; margin: 3px; padding-inline: 9px; vertical-align: middle; background: var(--tag); }
 .context li:last-child { margin-right: 0; }
 .benefit { margin-top: 22px; }
@@ -266,7 +267,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
   content: ""; flex: none; width: .62em; height: .31em; border: solid currentColor; border-width: 0 0 1.7px 1.7px;
   transform: translateY(-.09em) rotate(-45deg);
 }
-.story h3 { margin-top: 24px; text-wrap: pretty; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
+.story h3 { margin-top: 24px; text-wrap: balance; font-size: clamp(1.82rem,2.55vw,2.7rem); line-height: 1.13; }
 .story p { margin-top: 16px; color: #464a48; }
 .read {
   width: fit-content; max-width: 100%; min-height: 52px; margin-top: 32px; padding: 12px 21px;
@@ -303,6 +304,16 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .cover-toggle {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px;
   display: flex; align-items: flex-end; justify-content: center; color: var(--accent);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Let the card background, gaps and pagination dots pass through. Keep the
+   first screen under the pointer during a crossfade to a smaller mockup. */
+.project .covers { pointer-events: none; }
+.project .covers:is(:not(.is-alt), :hover) .stage:first-child :is(.desktop, .phone),
+.project .covers.is-alt .stage:last-child :is(.desktop, .phone) {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .cover-mark { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
@@ -366,6 +377,14 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 .compact .story p { margin-bottom: 20px; }
 .compact .benefit { margin-top: auto; }
 .compact .read { margin-top: 24px; }
+/* Keep each pair of stories aligned when one status needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 791px) {
+    .compact { display: grid; grid-template-columns: minmax(0,1fr); grid-row: span 2; grid-template-rows: subgrid; }
+    .compact .product { place-self: start center; }
+    .compact .story h3 { max-width: 14em; }
+  }
+}
 .compact .desktop { width: 90%; top: 1.4%; }
 .compact .phone { width: 24%; }
 .compact .vmv-vpn .desktop { top: 6%; }
@@ -403,7 +422,7 @@ body:has(.intro):not(:has(#home-page[hidden])) .mast::after { position: absolute
 footer { background: #17251e; color: #fff; }
 .reach { text-align: center; padding-block: var(--space); }
 .reach h2 { font-size: clamp(2.6rem, 5.8vw, 5.75rem); }
-.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; }
+.reach p { margin: 26px auto 0; max-width: 660px; color: #d5dbd7; text-wrap: balance; }
 .reach .primary { color: var(--ink); background: #f5f7f3; }
 .reach .pill:not(.primary) { border-color: #6f7a70; }
 .credit { justify-content: space-between; gap: 15px; padding-block: 22px; border-top: 1px solid #ffffff38; font-size: .91rem; letter-spacing: -.02em; color: #d5dbd7; }
@@ -471,8 +490,8 @@ footer { background: #17251e; color: #fff; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .pill .icon, .social .icon, .read .icon { transition: transform .16s ease-out; }
-  .project:hover .right { transform: translateX(3px); }
-  .project:hover .upRight, a:hover .upRight { transform: translate(2px,-2px); }
+  .read:hover .right { transform: translateX(3px); }
+  a:hover .upRight { transform: translate(2px,-2px); }
   .pill:hover .down { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -481,12 +500,13 @@ footer { background: #17251e; color: #fff; }
 
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-.crumb span:first-of-type { color: #888d87; }
+.crumb span:first-of-type { color: #6f756f; }
 .lead { padding-block: clamp(32px,4.2vw,64px) clamp(40px,4.7vw,74px); text-align: center; }
 .eyebrow, .num { color: var(--green); font-size: 1.04rem; font-weight: 580; letter-spacing: -.02em; }
 .lead .context { margin-top: 13px; }
 .lead h1 { margin: 22px auto 24px; font-size: clamp(2.55rem,5.15vw,4.9rem); line-height: 1.07; letter-spacing: -.046em; max-width: 15.6em; }
-.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); }
+.lead p { margin-inline: auto; max-width: 800px; font-size: clamp(1rem,1.38vw,1.24rem); text-wrap: balance; }
+.case time { white-space: nowrap; }
 .cover .showcase { aspect-ratio: 2.03; }
 .cover .stage { width: 62%; margin: auto; }
 .cover .desktop { width: 93%; left: -1%; top: 13%; }
@@ -507,7 +527,7 @@ footer { background: #17251e; color: #fff; }
 .case .cover figcaption[data-alt-caption] { margin-top: 8px; }
 .case figcaption { margin-top: 16px; color: var(--text); font-size: .97rem; letter-spacing: -.012em; text-align: center; line-height: 1.48; text-wrap: pretty; }
 .split { display: grid; grid-template-columns: 40fr 53fr; gap: 7%; }
-.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: pretty; }
+.case h2 { font-size: clamp(2rem,3.2vw,3rem); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
 .case .split p { font-size: clamp(1.05rem,1.42vw,1.29rem); line-height: 1.55; }
 .summary, .validation, .decision { margin-block: var(--space); }
 .results { margin-top: clamp(40px,5vw,72px); }
@@ -620,7 +640,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .outcomes { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 45px; }
   .outcomes .icon { display: block; position: absolute; top: -32px; left: calc(50% - .58em); color: var(--text); }
   .pager { font-size: .88rem; gap: 12px; padding-block: 22px; }
-  .pager a { gap: 6px; }
+  .pager a { gap: 6px; text-wrap: balance; }
+  .pager a:last-child { text-align: right; }
   .canvas { width: 95vw; }
 }
 </style></head>
@@ -636,10 +657,10 @@ html:has(dialog[open]) { overflow: hidden; }
 <main id="main" tabindex="-1"><article class="case wrap study" data-case="keltain">
     <nav aria-label="Breadcrumb" class="crumb"><a href="/#more-work">More work</a><span>/</span><span aria-current="page">KELTÁIN</span></nav>
     <header class="lead">
-      <div class="eyebrow">KELTÁIN</div>
-      <ul class="chips context" aria-label="Project context"><li>Beauty e-commerce</li><li>Customer account</li><li>Order history</li><li>Loyalty rewards</li></ul>
-      <h1>Making it easier to return to a cosmetics store after a first purchase</h1>
-      <p>I co-designed the storefront and took ownership of the customer account and Tilda implementation, focusing on the path from the first purchase to a return visit.</p>
+      <div class="eyebrow">KELTÁIN · Beauty e-commerce</div>
+      <ul class="chips context" aria-label="Project context"><li>Hair care</li><li>Customer account</li><li>Order history</li><li>Loyalty rewards</li></ul>
+      <h1>Three products in one order. Only the spray ran out.</h1>
+      <p>A shopper wants the spray she bought with a conditioner and a styling gel. I designed the customer account around past orders and rewards. After launch, I prototyped a way to buy just the spray at today’s price.</p>
     </header>
     <figure class="cover"><div class="covers">
     <div class="showcase keltain" aria-hidden="true">
@@ -655,22 +676,22 @@ html:has(dialog[open]) { overflow: hidden; }
     <button class="cover-toggle" type="button" aria-label="Alternate KELTÁIN cover" aria-pressed="false" hidden>
       <span class="cover-mark" aria-hidden="true"></span>
     </button>
-  </div><figcaption data-alt-caption="The account and the order detail offer two ways to find a previous purchase.">The hair care catalog and a mobile cart with two sprays.</figcaption></figure>
+  </div><figcaption data-alt-caption="A customer can start in the account or open the previous order to find a product.">The hair care catalog and a mobile cart with two different sprays.</figcaption></figure>
     <section class="summary">
-      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I co-designed the storefront and catalog, owned the customer account and loyalty flows, and built the store in Tilda.</dd><dt>Users</dt><dd>Cosmetics shoppers buying online for the first time and customers replacing a product.</dd><dt>Scope</dt><dd>The team launched the store and account. I later prototyped a more selective reorder flow and new points calculations.</dd></dl></div>
-      <div class="results split"><div><h3>Design outcomes</h3><p>Store and account launched · Reorder refinements shown in prototype</p></div>
-        <ul><li>I designed and built the customer account so returning shoppers could look up past purchases and check their rewards in one place.</li><li>In the later prototype, I showed the current price next to the previous purchase price and let shoppers add only the product they wanted to replace.</li></ul>
+      <div class="split"><h2>At a glance</h2><dl><dt>My role</dt><dd>I researched the audience and competitors, mapped the customer journey, and co-designed the store. I designed the account and loyalty program and built the store in Tilda.</dd><dt>Users</dt><dd>People choosing cosmetics online and returning customers replacing a product they’ve used up.</dd><dt>Scope</dt><dd>Our team launched the store and account. I later prototyped single-item reordering, price comparisons, and revised points calculations.</dd></dl></div>
+      <div class="results split"><div><h3>First-month registrations and a later prototype</h3><p>Store and account launched · Reorder prototype</p></div>
+        <ul><li>In the first month after launch (July 12 to August 12), 119 customers registered for an account. I excluded two test records from the count.</li><li>In a later prototype, shoppers can compare the previous and current prices and add one item from an earlier order to their cart.</li></ul>
       </div>
     </section>
-    <section class="challenge split"><h2>The design challenge</h2><p>A customer bought three hair products, but only the spray has run out. She remembers the bottle and wants to see today’s price, the points she can use and what she will owe.</p></section>
+    <section class="challenge split"><h2>What if the shopper remembers the bottle?</h2><p>Someone looking for a familiar spray may recognize the packaging before the name. Once she finds it, she needs to check the size, today’s price, and how many points she can use. An order history organized around entire purchases solves only part of that problem.</p></section>
     
       <section class="decision">
-        <div class="split"><h2><span class="num">01</span>Make a product recognizable</h2><p>Online shoppers cannot pick up a bottle or ask a store adviser. I kept the product photo, category and current price visible together. The mobile cart repeats the photo and lets shoppers check what they picked before checkout.</p></div>
+        <div class="split"><h2><span class="num">01</span>Keep the bottle in view from catalog to cart</h2><p>I grouped photos, sizes, and prices on the product cards. In the mobile cart I repeated the photos so shoppers comparing two sprays could check which bottles they’d picked without reopening either product page.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Make a product recognizable">
-          <button type="button" aria-pressed="true" data-caption="Category filters sit above product photos, sizes and prices.">Hair care</button><button type="button" aria-pressed="false" data-caption="The cart shows the two sprays separately, with the order total below.">Cart</button>
+        <div class="choices" role="group" aria-label="Keep the bottle in view from catalog to cart">
+          <button type="button" aria-pressed="true" data-caption="Category filters sit above product photos, sizes, and current prices.">Hair care</button><button type="button" aria-pressed="false" data-caption="Two sprays appear as separate items above the order total.">Cart</button>
         </div>
       </div>
       
@@ -685,16 +706,16 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>Category filters sit above product photos, sizes and prices.</figcaption>
+    <figcaption>Category filters sit above product photos, sizes, and current prices.</figcaption>
   </figure>
       </section>
       <section class="decision">
-        <div class="split"><h2><span class="num">02</span>Replace the product that ran out</h2><p>Reordering the whole purchase would also add the conditioner and cream gel. The prototype lets a shopper open a previous order and choose the spray alone. I showed the previous price beside the current price and kept the rewards balance in the account.</p></div>
+        <div class="split"><h2><span class="num">02</span>Let shoppers reorder a single item</h2><p>Repeating the whole order would put the conditioner and gel back in the cart too. I gave the spray its own reorder action in the prototype. The shopper can compare today’s price with what she paid last time and check her rewards balance before committing.</p></div>
         <figure class="walkthrough">
     <div class="gallery">
       <div class="switcher" hidden>
-        <div class="choices" role="group" aria-label="Replace the product that ran out">
-          <button type="button" aria-pressed="true" data-caption="The account shows rewards and a price comparison for the selected spray.">Buy again</button><button type="button" aria-pressed="false" data-caption="The previous order lists all three products and offers a separate action for the spray.">Past order</button>
+        <div class="choices" role="group" aria-label="Let shoppers reorder a single item">
+          <button type="button" aria-pressed="true" data-caption="The account shows the selected spray, its previous and current prices, and the rewards balance.">Buy again</button><button type="button" aria-pressed="false" data-caption="The order lists all three products, with a separate action to buy the spray again.">Past order</button>
         </div>
       </div>
       
@@ -709,12 +730,12 @@ html:has(dialog[open]) { overflow: hidden; }
   </button>
         </div>
     </div>
-    <figcaption>The account shows rewards and a price comparison for the selected spray.</figcaption>
+    <figcaption>The account shows the selected spray, its previous and current prices, and the rewards balance.</figcaption>
   </figure>
       </section>
     <section class="validation split">
       <h2>What I’d validate next</h2>
-      <p>I’d ask a shopper to reorder one spray, then explain the contents of the cart, the remaining balance and the amount due before paying.</p>
+      <p>I’d ask a customer to find the spray from a three-item order and add only that bottle. Before checkout, I’d ask what’s in the cart, what the spray costs today, and how using points would change the total.</p>
     </section>
     <nav class="pager" aria-label="Case studies">
       <a href="/#more-work"><svg class="icon left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Back to more work</a>
@@ -724,10 +745,11 @@ html:has(dialog[open]) { overflow: hidden; }
 <footer id="contact">
     <div class="wrap">
       <div class="reach">
-        <h2>Let’s talk about your product</h2>
-        <p>I’m open to fully remote Product Designer roles with international teams. If you’re working on a product with a workflow that has become hard to use, I’d like to hear about it.</p>
+        <h2>Hiring a product designer?</h2>
+        <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a class="pill " href="mailto:nchuprikov12@gmail.com" >Send an email<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
@@ -785,7 +807,6 @@ header.addEventListener('focusout', e => {
 });
 
 for (const covers of document.querySelectorAll('.covers')) {
-  const project = covers.closest('.project') || covers;
   const button = covers.querySelector('.cover-toggle');
   const caption = covers.parentElement.querySelector('figcaption[data-alt-caption]');
   const initialCaption = caption?.textContent;
@@ -798,25 +819,38 @@ for (const covers of document.querySelectorAll('.covers')) {
   const toggleCover = () => show(!covers.classList.contains('is-alt'));
 
   // Use the actual pointer on hybrid devices. A tap also fires pointerenter.
-  project.addEventListener('pointerenter', event => {
+  covers.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') show(true);
   });
-  project.addEventListener('pointerleave', event => {
+  covers.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') show(false);
   });
-  const mark = button.querySelector('.cover-mark');
-  mark.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = mark.getBoundingClientRect();
-    show(event.clientX >= rect.left + rect.width/2);
-  });
+  if (covers.closest('.project')) {
+    const showcase = covers.querySelector('.showcase');
+    const visibleScreen = target => {
+      const stage = covers.classList.contains('is-alt') ? showcase.lastElementChild : showcase.firstElementChild;
+      return stage.contains(target?.closest('.desktop, .phone'));
+    };
+    // Mobile browsers may retarget a tap in a narrow gap to the nearest image.
+    // Check the real contact point, then wait for a click so scrolling stays inert.
+    let startedOnScreen = false;
+    showcase.addEventListener('pointerdown', event => {
+      startedOnScreen = visibleScreen(document.elementFromPoint(event.clientX, event.clientY));
+    });
+    showcase.addEventListener('click', event => {
+      if (startedOnScreen && visibleScreen(event.target)) toggleCover();
+    });
+  } else {
+    const mark = button.querySelector('.cover-mark');
+    mark.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = mark.getBoundingClientRect();
+      show(event.clientX >= rect.left + rect.width/2);
+    });
+  }
   button.addEventListener('click', toggleCover);
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') show(false);
-  });
-  project.addEventListener('click', event => {
-    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') toggleCover();
   });
   button.hidden = false;
 }
