@@ -538,6 +538,63 @@ html[lang="ru"] .intro .actions { flex-wrap: wrap; }
   html[lang="ru"] .steps h3 { max-width: 100%; }
 }
 
+/* Contact options share the footer palette and the size of the site's touch targets. */
+html:has(#contact-options[open]) { overflow: hidden; }
+#contact-options {
+  color: var(--ink); background: var(--paper); border: 0; padding: 0;
+  width: min(458px, calc(100% - 32px)); max-width: none;
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+  border-radius: 26px; box-shadow: 0 22px 86px #0b201f33;
+  overscroll-behavior: contain;
+}
+#contact-options::backdrop { background: rgb(12 25 19 / .54); }
+.contact-sheet { padding: 26px 28px 16px; }
+.contact-head, .contact-close, .contact-copy, .method-icon {
+  display: flex; align-items: center; justify-content: center;
+}
+.contact-head { justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.contact-head h2 { font-size: 2rem; line-height: 1.15; }
+.contact-close { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #edf0eb; }
+.contact-method {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+  gap: 14px; border: 1px solid #dce2db; border-radius: 18px; background: white;
+  padding: 18px; font-size: 1.125rem; font-weight: 550; line-height: 1.32;
+  letter-spacing: -.026em;
+}
+.contact-method + .contact-method { margin-top: 12px; }
+.method-icon { width: 44px; height: 44px; border-radius: 50%; background: #e8f4eb; color: var(--green); }
+.contact-method small {
+  display: block; margin-top: 3px; color: var(--text); font-size: .9375rem;
+  font-weight: 430; letter-spacing: -.015em; overflow-wrap: anywhere; user-select: text;
+}
+.contact-copy {
+  gap: 8px; margin: 12px auto 0; padding: 8px; border-radius: 16px; min-height: 46px;
+  color: var(--green); font-size: .9375rem; font-weight: 540; letter-spacing: -.014em;
+}
+.contact-copy:not(.copied) .check, .contact-copy.copied .copy { display: none; }
+@media (hover:hover) and (pointer:fine) {
+  .contact-method:hover { border-color: #88b6a1; background: #f4faf6; }
+  .contact-close:hover { background: #dfe9e0; }
+  .contact-copy:hover span { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #contact-options[open] { animation: contact-in .18s ease-out; }
+  .contact-method, .contact-close { transition: background-color .16s, border-color .16s; }
+  @keyframes contact-in { from { opacity: 0; transform: translateY(6px); } }
+}
+@media (max-width: 460px) {
+  .contact-sheet { padding: 18px 16px 10px; }
+  .contact-head { margin-bottom: 16px; gap: 6px; }
+  .contact-head h2 { font-size: 1.6rem; }
+  .contact-method { gap: 10px; padding: 15px 12px; font-size: 1.0625rem; }
+  .method-icon { width: 38px; height: 38px; }
+  .contact-method small { font-size: .875rem; }
+}
+@media (max-width: 374px) {
+  .contact-method { grid-template-columns: auto minmax(0,1fr); }
+  .contact-method > .upRight { display: none; }
+}
+
 .crumb { display: flex; gap: 14px; align-items: center; font-weight: 500; font-size: .93rem; letter-spacing: -.02em; min-height: 48px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
 .crumb span:first-of-type { color: #6f756f; }
@@ -812,13 +869,32 @@ html[lang="ru"] .choices button { text-wrap: balance; }
         <h2>Hiring a product designer?</h2>
         <p>I’m open to fully remote roles with international teams. I’d love to hear what you’re building and what you’d like me to tackle first.</p>
         <div class="actions">
-          <a class="pill primary" href="mailto:nchuprikov12@gmail.com">Email me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
+          <a class="pill primary" id="message-me" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nchuprikov12%40gmail.com" target="_blank" rel="noopener noreferrer">Message me<svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a>
           <a class="pill" href="https://www.linkedin.com/in/nikolai-chuprikov-642b64455/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
         </div>
       </div>
       <div class="credit"><span>Nikolai Chuprikov · Product Designer</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
     </div>
   </footer>
+<dialog id="contact-options" aria-labelledby="contact-title">
+    <div class="contact-sheet">
+      <div class="contact-head">
+        <h2 id="contact-title">Get in touch</h2>
+        <button type="button" class="contact-close" aria-label="Close"><svg class="icon close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </div>
+      <a class="contact-method" data-channel="telegram" href="https://t.me/Morvann" target="_blank" rel="noopener noreferrer">
+        <span class="method-icon"><svg class="icon telegram" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M21.6 3.4 2 11.2l7 2.4 2.4 7 3-3.8 4.3 3.1 2.9-16.5ZM9 13.6l7.3-5-5 5.9 3.1 2.3m-3.1-2.3.1 6.1"/></svg></span>
+        <span>Telegram<small>@Morvann</small></span><svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg>
+      </a>
+      <a class="contact-method" data-channel="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nchuprikov12%40gmail.com" target="_blank" rel="noopener noreferrer">
+        <span class="method-icon"><svg class="icon mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></span>
+        <span>Write in Gmail<small id="contact-address">nchuprikov12@gmail.com</small></span><svg class="icon upRight" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg>
+      </a>
+      <button type="button" class="contact-copy" data-done="Email address copied" data-manual="Address selected. Copy it manually.">
+        <svg class="icon copy" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><svg class="icon check" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg><span aria-live="polite">Copy email address</span>
+      </button>
+    </div>
+  </dialog>
 <dialog id="viewer" aria-labelledby="view-title"><div class="view-bar"><span id="view-title"></span><button type="button" class="scale" aria-pressed="false" data-fit="Fit" data-zoom="100%" data-zoom-label="Show at actual size" aria-label="Show at actual size">100%</button><button type="button" class="exit" aria-label="Close image" autofocus><svg class="icon close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="canvas" tabindex="0" role="region" aria-label="Enlarged screen"></div></dialog>
 <script>// Keep ordinary text selection, navigation and clipboard shortcuts available.
 // These controls discourage saving through the UI. They are not access control.
@@ -961,6 +1037,66 @@ for (const gallery of document.querySelectorAll('.gallery')) {
     });
   });
   select(0);
+}
+
+// If scripting or native dialogs are unavailable, the footer link still opens webmail.
+const contactOptions = document.getElementById('contact-options');
+if (contactOptions && typeof contactOptions.showModal === 'function') {
+  const fallback = document.getElementById('message-me');
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.id = fallback.id;
+  trigger.className = fallback.className;
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', contactOptions.id);
+  trigger.append(...fallback.childNodes);
+  fallback.replaceWith(trigger);
+
+  const address = contactOptions.querySelector('#contact-address');
+  const copyButton = contactOptions.querySelector('.contact-copy');
+  const copyStatus = copyButton.querySelector('span');
+  const copyLabel = copyStatus.textContent;
+  let resetTimer;
+  let copyVersion = 0;
+  function resetCopy() {
+    clearTimeout(resetTimer);
+    copyVersion++;
+    copyButton.classList.remove('copied');
+    copyStatus.textContent = copyLabel;
+  }
+  trigger.addEventListener('click', () => contactOptions.showModal());
+  contactOptions.querySelector('.contact-close').addEventListener('click', () => contactOptions.close());
+  let fromBackdrop = false;
+  contactOptions.addEventListener('pointerdown', event => {
+    fromBackdrop = event.target === contactOptions;
+  });
+  contactOptions.addEventListener('click', event => {
+    if (fromBackdrop && event.target === contactOptions) contactOptions.close();
+    fromBackdrop = false;
+  });
+  contactOptions.addEventListener('close', () => {
+    resetCopy();
+    trigger.focus({preventScroll:true});
+  });
+  copyButton.addEventListener('click', async () => {
+    resetCopy();
+    const current = copyVersion;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      copied = true;
+    } catch {
+      if (!contactOptions.open || current !== copyVersion) return;
+      const selection = window.getSelection();
+      selection.selectAllChildren(address);
+      try { copied = document.execCommand('copy'); } catch {}
+      if (copied) selection.removeAllRanges();
+    }
+    if (!contactOptions.open || current !== copyVersion) return;
+    copyButton.classList.toggle('copied', copied);
+    copyStatus.textContent = copied ? copyButton.dataset.done : copyButton.dataset.manual;
+    resetTimer = setTimeout(resetCopy, copied ? 2300 : 6000);
+  });
 }
 
 const viewer = document.querySelector('#viewer');
